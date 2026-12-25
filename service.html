@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service | Kota Uezu</title>
+  <meta name="description" content="会社やお店のブランディングムービー、撮影、LP・サイト制作、Wedding。島ログのサービスと料金。">
+  <link rel="canonical" href="https://shimalog.github.io/shimalog/service">
+  <meta property="og:url" content="https://shimalog.github.io/shimalog/service">
+  <meta property="og:image" content="https://shimalog.github.io/shimalog/img/og/hp-service.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kota Uezu">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Service | Kota Uezu">
+  <meta property="og:description" content="会社やお店のブランディングムービー、撮影、LP・サイト制作、Wedding。島ログのサービスと料金。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Shippori+Mincho:wght@500&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #14201F;
+      --display: "Cormorant Garamond", serif;
+      --head: "Shippori Mincho", serif;
+      --body: "Zen Kaku Gothic New", sans-serif;
+      --inset: 8vw;
+      --section-space: 200px;
+      --closing-space: 160px;
+    }
+
+    body, h1, h2, h3 {
+      word-break: normal;
+      overflow-wrap: normal;
+      line-break: strict;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.9 var(--body);
+    }
+
+    h1, h2, h3, p, figure, ol { margin: 0; }
+    p { word-break: auto-phrase; }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible, .film-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    img { display: block; width: 100%; height: auto; }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4vw 0;
+    }
+
+    .site-name { font: 500 22px/1.2 var(--display); }
+
+    .site-nav {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .inset { padding-inline: var(--inset); }
+    .intro { margin-top: 140px; }
+    .intro h1 { font: 500 64px/1.2 var(--display); }
+    .brand { margin-top: 24px; font: 500 24px/1.4 var(--head); }
+    .message { margin-top: 48px; max-width: 46em; font-size: 18px; line-height: 2; }
+
+    .service-rates { max-width: 760px; margin-top: 88px; }
+
+    .service-rates a {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      border-top: 1px solid currentColor;
+      font: 500 22px/1.4 var(--head);
+      text-decoration: none;
+    }
+
+    .service-rates a:last-of-type { border-bottom: 1px solid currentColor; }
+    .service-rates a:hover { text-decoration: underline; }
+    .rate { font: 500 18px/1.4 var(--body); white-space: nowrap; }
+    .price-note { margin-top: 16px; font-size: 13px; }
+
+    .service-section, #wedding { scroll-margin-top: 24px; }
+    .service-section { margin-top: 160px; }
+
+    .service-section h2 {
+      margin-bottom: 16px;
+      font: 500 32px/1.4 var(--head);
+    }
+
+    .film-work, .site-work { margin-top: 40px; }
+    .film-screen { position: relative; }
+
+    .film-screen video,
+    .wedding-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+
+    .film-screen video, .wedding-video { display: block; }
+    .caption { margin-top: 24px; }
+    .caption h3 { font: 500 24px/1.2 var(--display); }
+    .credits { margin-top: 8px; font-size: 13px; }
+    .case { margin-top: 20px; max-width: 44em; }
+
+    .film-toggle {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      min-width: 64px;
+      min-height: 44px;
+      padding: 0 12px;
+      text-align: center;
+      border: 0;
+      border-radius: 0;
+      background: rgb(0 0 0 / .55);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .site-work-images {
+      display: flex;
+      align-items: flex-end;
+      gap: 4vw;
+      margin-left: var(--inset);
+    }
+
+    .site-work-pc { width: 62vw; }
+    .site-work-sp { width: 15vw; }
+
+    #flow h2 { margin-bottom: 40px; }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px;
+      padding: 0;
+      list-style-position: inside;
+      font: 500 18px/1.4 var(--head);
+    }
+
+    .flow-steps li::marker { font: 500 24px var(--display); }
+
+    .wedding { margin-top: var(--section-space); }
+    .wedding-intro { margin-bottom: 40px; }
+    .wedding-intro h2 { margin-bottom: 16px; font: 500 40px/1.2 var(--display); }
+
+    .wedding-video { width: 70vw; margin-left: var(--inset); }
+    .wedding-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 140px; margin-top: 56px; }
+    .cape-photo { width: 58vw; justify-self: end; }
+
+    .wedding-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-inline: 14vw 6vw;
+    }
+
+    .gate-photo { width: 24vw; }
+    .shore-photo { width: 42vw; }
+    .ring-photo { width: 40vw; margin-left: 30vw; }
+    .wedding-link { margin-top: 40px; }
+    .price { margin-top: 4px; font-size: 16px; font-weight: 500; }
+    .services-contact { margin-top: 56px; }
+    .contact {
+      margin-top: var(--closing-space);
+      padding-bottom: var(--closing-space);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      text-align: left;
+    }
+    .services-contact a, .contact a { font-size: 20px; }
+
+    @media (max-width: 640px) {
+      :root {
+        --inset: 6vw;
+        --section-space: 112px;
+        --closing-space: 96px;
+      }
+
+      .site-header { flex-direction: column; align-items: flex-start; padding-inline: var(--inset); }
+      .site-nav { gap: 18px; }
+      .intro { margin-top: 72px; }
+      .intro h1 { font-size: 40px; }
+      .message { font-size: 16px; }
+      .service-rates { margin-top: 56px; }
+      .service-rates a { min-height: 60px; font-size: 18px; }
+      .rate { font-size: 16px; }
+      .service-section { margin-top: 96px; }
+      .service-section h2 { font-size: 26px; }
+      .film-work, .site-work { margin-top: 28px; }
+
+      .site-work-images {
+        flex-direction: column;
+        gap: 40px;
+        margin-left: 0;
+      }
+
+      .site-work-pc { width: 100vw; align-self: flex-start; }
+      .site-work-sp { width: 52vw; margin-right: 6vw; }
+      #flow h2 { margin-bottom: 28px; }
+      .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .wedding-intro { margin-bottom: 28px; }
+      .wedding-intro h2 { font-size: 32px; }
+      .wedding-video { width: 100vw; margin-left: 0; }
+      .wedding-photos { gap: 56px; }
+      .cape-photo { width: 100vw; }
+
+      .wedding-pair {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+        padding-inline: 6vw 0;
+      }
+
+      .gate-photo { width: 58vw; }
+      .shore-photo { width: 88vw; align-self: flex-end; }
+      .ring-photo { width: 72vw; margin-left: 14vw; }
+    }
+    @media (max-width: 360px) {
+      #movie h2,
+      #shooting h2,
+      #site h2,
+      #flow h2 { font-size: 22px; }
+    }
+  </style>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1099764432582874');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html" lang="en">Kota Uezu</a>
+    <nav class="site-nav" lang="en">
+      <a href="gallery.html">Gallery</a>
+      <a href="service.html" aria-current="page">Service</a>
+      <a href="product.html">Product</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro inset">
+      <h1 lang="en">Service</h1>
+      <p class="brand">島ログ</p>
+      <p>島のいいものを未来へ届ける</p>
+      <p class="message">映像は、一度つくって公開すれば休みなく働き続ける営業マン。<br>ホームページやInstagram、求人票で、会社やお店を何度でも紹介してくれます。</p>
+    </div>
+
+    <nav class="service-rates inset" aria-label="サービスと料金">
+      <a href="#movie"><span>ブランディングムービー</span><span class="rate">20万円〜</span></a>
+      <a href="#shooting"><span>その他の撮影</span><span class="rate">5万円〜</span></a>
+      <a href="#site"><span>LP・サイト制作</span><span class="rate">8万円〜</span></a>
+      <a href="#wedding"><span lang="en">Wedding</span><span class="rate">59,800円〜</span></a>
+      <p class="price-note">金額は目安</p>
+    </nav>
+
+    <section id="movie" class="service-section" aria-labelledby="movie-title">
+      <div class="inset">
+        <h2 id="movie-title">ブランディングムービー</h2>
+        <p>会社やお店の紹介、求人、代表やスタッフのインタビュー</p>
+        <p>企画、撮影、編集までまとめて担当</p>
+        <p class="price">20万円〜</p>
+      </div>
+
+      <figure class="film-work">
+        <div class="film-screen">
+          <video id="festival-video" muted loop playsinline preload="metadata" poster="img/hp/festival-poster.jpg" aria-labelledby="festival-caption">
+            <source src="img/hp/festival.mp4" type="video/mp4">
+          </video>
+          <button class="film-toggle" type="button" aria-controls="festival-video">再生</button>
+        </div>
+        <figcaption class="caption inset">
+          <h3 lang="en">Interview &amp; Event</h3>
+          <p id="festival-caption">訪問看護ステーションの代表インタビューとお祭り</p>
+          <p class="credits">企画・インタビュー・撮影・編集</p>
+          <p class="case">訪問看護は、困ってから知る人がほとんど。困る前に顔を合わせておきたくて開いたお祭りです。代表の話を軸に、当日の様子をつなぎました。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="shooting" class="service-section inset" aria-labelledby="shooting-title">
+      <h2 id="shooting-title">その他の撮影</h2>
+      <p>イベント、お店、商品、リール等SNSコンテンツ制作</p>
+      <p>写真だけ、映像だけもOK</p>
+      <p class="price">5万円〜</p>
+    </section>
+
+    <section id="site" class="service-section" aria-labelledby="site-title">
+      <div class="inset">
+        <h2 id="site-title">LP・サイト制作</h2>
+        <p>お店や宿の紹介ページ</p>
+        <p>写真や映像の撮影とまとめて引き受けます</p>
+        <p class="price">8万円〜</p>
+      </div>
+
+      <section class="site-work" aria-labelledby="site-work-title">
+        <div class="site-work-images">
+          <img class="site-work-pc" src="img/hp/yasumiba-pc.jpg" alt="YASUMIBA Okinawa Uruma のページ（パソコン）" width="2000" height="1250" loading="lazy">
+          <img class="site-work-sp" src="img/hp/yasumiba-sp.jpg" alt="YASUMIBA Okinawa Uruma のページ（スマホ）" width="780" height="1688" loading="lazy">
+        </div>
+        <div class="caption inset">
+          <h3 id="site-work-title" lang="en">YASUMIBA Okinawa Uruma</h3>
+          <p>うるま市の一棟貸しの宿</p>
+          <p class="credits">企画・デザイン・制作</p>
+          <p class="case">うるま市は、通り過ぎる人が多い場所。宿の部屋だけでなく、まわりの見どころや離島、地域の行事も載せて、泊まって巡れるページにしました。</p>
+          <p class="credits">日本語・英語</p>
+          <a href="https://yasumiba-okinawa-uruma.com/" target="_blank" rel="noopener">ページを見る</a>
+        </div>
+      </section>
+    </section>
+
+    <section id="flow" class="service-section inset" aria-labelledby="flow-title">
+      <h2 id="flow-title">制作の流れ</h2>
+      <ol class="flow-steps">
+        <li>LINEで相談</li>
+        <li>打ち合わせ</li>
+        <li>構成と見積もり</li>
+        <li>撮影・制作</li>
+        <li>確認して納品</li>
+      </ol>
+
+      <div class="services-contact">
+        <a href="https://line.me/R/ti/p/@009yvklo">LINEで相談する</a>
+      </div>
+    </section>
+
+    <section id="wedding" class="wedding" aria-labelledby="wedding-title">
+      <div class="wedding-intro inset">
+        <h2 id="wedding-title" lang="en">Wedding</h2>
+        <p>沖縄での前撮り。写真だけ、映像だけもOK</p>
+        <p class="price">59,800円〜</p>
+      </div>
+      <video class="wedding-video" controls playsinline preload="none" poster="img/hp/wedding-poster.jpg" aria-labelledby="wedding-title">
+        <source src="img/wedding/portfolio-0830.mp4" type="video/mp4">
+      </video>
+      <div class="caption inset">
+        <p class="credits">企画・構成・撮影・編集</p>
+      </div>
+      <div class="wedding-photos">
+        <img class="cape-photo" src="img/hp/wedding-05.jpg" alt="岬の先に立つお二人" width="1920" height="1279" loading="lazy">
+        <div class="wedding-pair">
+          <img class="gate-photo" src="img/hp/wedding-03.jpg" alt="石の門に立つお二人" width="1280" height="1920" loading="lazy">
+          <img class="shore-photo" src="img/hp/wedding-08.jpg" alt="波打ち際を歩くお二人" width="1920" height="1280" loading="lazy">
+        </div>
+        <img class="ring-photo" src="img/hp/wedding-06.jpg" alt="指輪をはめた手" width="1920" height="1280" loading="lazy">
+      </div>
+      <div class="wedding-link inset">
+        <a href="wedding.html">料金と当日の流れはこちら</a>
+      </div>
+    </section>
+
+    <div class="contact inset">
+      <a href="https://www.instagram.com/kotauezu/" aria-label="Instagram @kotauezu">@kotauezu</a>
+      <a href="mailto:shimalog24@gmail.com">shimalog24@gmail.com</a>
+    </div>
+  </main>
+
+  <script>
+    const film = document.querySelector('#festival-video');
+    const filmToggle = document.querySelector('.film-toggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pausedByUser = false;
+
+    function updateFilmToggle() {
+      filmToggle.textContent = film.paused || film.ended ? '再生' : '一時停止';
+    }
+
+    function updateFilmPlayback() {
+      if (reducedMotion.matches) {
+        film.pause();
+      } else if (!pausedByUser) {
+        film.play().catch(updateFilmToggle);
+      }
+    }
+
+    filmToggle.addEventListener('click', () => {
+      if (film.paused) {
+        pausedByUser = false;
+        film.play().catch(updateFilmToggle);
+      } else {
+        pausedByUser = true;
+        film.pause();
+      }
+    });
+    film.addEventListener('play', updateFilmToggle);
+    film.addEventListener('pause', updateFilmToggle);
+    film.addEventListener('ended', updateFilmToggle);
+
+    updateFilmPlayback();
+    reducedMotion.addEventListener('change', updateFilmPlayback);
+  </script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!window.fbq)return;
+  if(a.href.indexOf('line.me')>-1)fbq('track','Lead',{content_name:document.title});
+  else if(a.href.indexOf('mailto:')===0||a.href.indexOf('instagram.com')>-1)fbq('track','Contact',{content_name:document.title});
+},true);
+</script>
+</body>
+</html>

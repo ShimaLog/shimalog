@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The youngest day | Kota Uezu</title>
+  <meta name="description" content="今日が一番若い日。やりたいことに、あといくら、あと何時間必要かがわかる人生設計ツール。">
+  <link rel="canonical" href="https://shimalog.github.io/shimalog/product">
+  <meta property="og:url" content="https://shimalog.github.io/shimalog/product">
+  <meta property="og:image" content="https://shimalog.github.io/shimalog/img/og/hp-product.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kota Uezu">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="The youngest day | Kota Uezu">
+  <meta property="og:description" content="今日が一番若い日。やりたいことに、あといくら、あと何時間必要かがわかる人生設計ツール。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Press+Start+2P&amp;display=swap">
+  <style>
+    :root {
+      --paper: #F8EFDC;
+      --yellow: #F2B632;
+      --ink: #1E160C;
+      --brown: #5A3D08;
+      --rule: 2px solid var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/2 "Press Start 2P", "DotGothic16", monospace;
+      word-break: auto-phrase;
+    }
+
+    h1, h2, h3, p, ol, dl, dd { margin: 0; }
+
+    h1, h2, h3 {
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    h2 { font-size: 28px; }
+
+    p, dd { font-family: "DotGothic16", monospace; }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      image-rendering: auto;
+    }
+
+    .home-link,
+    .hero-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .home-link:focus-visible,
+    .hero-nav a:focus-visible {
+      outline: var(--rule);
+      outline-offset: 4px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border: var(--rule);
+      font-size: 14px;
+    }
+
+    .hero {
+      --ground-height: 16svh;
+      --copy-top: max(18svh, 68px);
+      --title-size: clamp(32px, 5.6vw, 88px);
+      --subtitle-size: 24px;
+      --island-width: 38vw;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(48px, 1fr);
+      min-height: max(100svh, 560px);
+      padding-bottom: var(--ground-height);
+      background: var(--yellow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--ground-height);
+      background: var(--brown);
+    }
+
+    .hero-top {
+      grid-area: 1 / 1;
+      align-self: start;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      column-gap: 12px;
+      padding: 12px 6vw 0;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      column-gap: 24px;
+      max-width: 100%;
+      margin-left: auto;
+    }
+
+    @media (max-width: 600px) {
+      .hero { --copy-top: max(18svh, 132px); }
+
+      .hero-nav {
+        flex-basis: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        column-gap: 14px;
+        margin-left: 0;
+        white-space: nowrap;
+      }
+
+      .hero-nav a {
+        font-size: 11px;
+        /* Four seven-character labels plus three gaps at full spacing. */
+        letter-spacing: min(0px, calc((88vw - 350px) / 28));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .hero { --copy-top: max(18svh, 156px); }
+    }
+
+    @media (max-width: 360px) {
+      .hero-nav { column-gap: 10px; }
+
+      .hero-nav a {
+        font-size: 10px;
+        letter-spacing: min(0px, calc((88vw - 310px) / 28));
+      }
+    }
+
+    .hero-copy {
+      grid-area: 1 / 1;
+      align-self: start;
+      justify-self: start;
+      margin: var(--copy-top) 0 0 6vw;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: var(--title-size);
+      line-height: 1.5;
+    }
+
+    .hero-copy p {
+      margin-top: 32px;
+      font-size: var(--subtitle-size);
+    }
+
+    .hero .status { margin-top: 20px; }
+
+    .island {
+      /* Preserve the original sizing and cap it to the space beside or below the copy. */
+      --space-beside: calc(88vw - 8 * var(--title-size) - 12px);
+      --space-below: calc(max(100svh, 560px) - var(--ground-height) - var(--copy-top) - 4.5 * var(--title-size) - 2 * var(--subtitle-size) - 108px);
+      position: absolute;
+      grid-area: 2 / 1 / 3 / 2;
+      right: 6vw;
+      bottom: 0;
+      width: auto;
+      height: min(calc(var(--island-width) * 292 / 425), max(0px, calc(var(--space-beside) * 292 / 425), var(--space-below)));
+      max-height: min(max(100%, calc(var(--space-beside) * 292 / 425)), calc(max(100svh, 560px) - var(--ground-height) - var(--copy-top)));
+      image-rendering: pixelated;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .hero { --island-width: 64vw; }
+    }
+
+    .about { padding: 180px 8vw; }
+
+    .about-inner {
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    .about h2 { margin-bottom: 32px; }
+    .about-kind { font-size: 32px; line-height: 1.5; }
+    .about-kind + p { margin-top: 12px; }
+
+    .features {
+      display: grid;
+      gap: 200px;
+      padding: 0 8vw 180px;
+      list-style: none;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: min(30vw, 390px) minmax(0, 1fr);
+      grid-template-areas:
+        "screen copy"
+        "screen detail"
+        "screen .";
+      grid-template-rows: auto auto 1fr;
+      align-items: start;
+      column-gap: 7vw;
+    }
+
+    .feature-copy { grid-area: copy; }
+
+    .feature-number {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--brown);
+      font-size: 14px;
+    }
+
+    .feature h3 {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: var(--rule);
+      font-size: 26px;
+    }
+
+    .feature-screen, .feature-detail {
+      width: 100%;
+      border: var(--rule);
+    }
+
+    .feature-screen { grid-area: screen; }
+
+    .feature-detail {
+      grid-area: detail;
+      max-width: 560px;
+      margin-top: 56px;
+    }
+
+    .feature-detail-life { max-width: 420px; }
+
+    .clear {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(44vw, 600px);
+      align-items: center;
+      gap: 6vw;
+      padding: 140px 8vw;
+      background: #25335C;
+      color: var(--paper);
+    }
+
+    .clear img {
+      width: 100%;
+      border: 2px solid var(--paper);
+    }
+
+    .clear h2 { font-size: 48px; }
+
+    .spec {
+      padding: 140px 8vw;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .spec dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 20px 7vw;
+      margin-top: 40px;
+    }
+
+    footer {
+      padding: 72px 8vw;
+      background: var(--yellow);
+    }
+
+    .footer-title { font-size: 20px; }
+    footer .status { margin-top: 20px; }
+
+    footer .home-link {
+      display: flex;
+      width: fit-content;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 800px) {
+      body { font-size: 16px; }
+      h2 { font-size: 20px; }
+      .hero { --subtitle-size: 18px; }
+      .about { padding-block: 104px; }
+      .about-kind { font-size: 24px; }
+      .features { gap: 120px; padding-bottom: 104px; }
+
+      .feature {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "screen" "detail";
+        grid-template-rows: auto auto auto;
+      }
+
+      .feature h3 { font-size: 20px; }
+
+      .feature-screen {
+        width: 72vw;
+        margin-top: 32px;
+        justify-self: center;
+      }
+
+      .feature-detail { max-width: none; }
+      .feature-detail-life { max-width: 420px; }
+      .clear {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        padding-block: 88px;
+      }
+      .clear h2 { font-size: 28px; }
+      .spec { padding-block: 88px; }
+
+      .spec dl {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 4px;
+      }
+
+      .spec dd + dt { margin-top: 16px; }
+      .footer-title { font-size: 15px; }
+    }
+  </style>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1099764432582874');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <a class="home-link" href="index.html" lang="en">Kota Uezu</a>
+      <nav class="hero-nav" lang="en" aria-label="メニュー">
+        <a href="gallery.html">Gallery</a>
+        <a href="service.html">Service</a>
+        <a href="product.html" aria-current="page">Product</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero-copy">
+      <h1 lang="en">The<br>youngest<br>day</h1>
+      <p>今日が一番若い日</p>
+      <span class="status">制作中</span>
+    </div>
+    <img class="island" src="img/hp/tyd-island.png" width="425" height="292" alt="">
+  </header>
+
+  <main>
+    <section class="about">
+      <div class="about-inner">
+        <h2 lang="en">About</h2>
+        <p class="about-kind">人生設計ツール</p>
+        <p>やりたいことに、あといくら、あと何時間必要かがわかる</p>
+        <ul role="list" style="list-style: none; margin: 32px 0 0; padding: 0; line-height: inherit;">
+          <li>やりたいことを書く</li>
+          <li>お金と時間から 今週の一歩を決める</li>
+          <li>やったら Clear！</li>
+        </ul>
+      </div>
+    </section>
+
+    <ol class="features" role="list">
+      <li class="feature">
+        <div class="feature-copy">
+          <span class="feature-number">01.</span>
+          <h3 lang="en">Quests</h3>
+          <p>やりたいことと、かかるお金と時間を入れる。足りなければ「お金が足りない！」と出る。</p>
+        </div>
+        <img class="feature-screen" src="img/hp/tyd-quests.png" width="975" height="2110" alt="やりたいことの一覧の画面" loading="lazy">
+        <img class="feature-detail" src="img/hp/tyd-short.png" width="895" height="370" alt="期限と足りない金額の表示" loading="lazy">
+      </li>
+      <li class="feature">
+        <div class="feature-copy">
+          <span class="feature-number">02.</span>
+          <h3 lang="en">Money / Time</h3>
+          <p>収入と生活費、1週間の予定から、使えるお金と時間を計算。</p>
+        </div>
+        <img class="feature-screen" src="img/hp/tyd-timeview.png" width="975" height="2110" alt="1週間の予定と空いている時間の画面" loading="lazy">
+        <img class="feature-detail" src="img/hp/tyd-goal.png" width="875" height="243" alt="お金の目標までの棒グラフ" loading="lazy">
+      </li>
+      <li class="feature">
+        <div class="feature-copy">
+          <span class="feature-number">03.</span>
+          <h3 lang="en">Week</h3>
+          <p>今週やること。できなかった分は次の週へ。</p>
+        </div>
+        <img class="feature-screen" src="img/hp/tyd-week.png" width="975" height="2110" alt="今週やることの画面" loading="lazy">
+        <img class="feature-detail" src="img/hp/tyd-steps.png" width="905" height="585" alt="今週やることと日時" loading="lazy">
+      </li>
+      <li class="feature">
+        <div class="feature-copy">
+          <span class="feature-number">04.</span>
+          <h3 lang="en">Map</h3>
+          <p>一生、10年、1年、1か月、1週間の地図。</p>
+        </div>
+        <img class="feature-screen" src="img/hp/tyd-month.png" width="975" height="2110" alt="1か月のカレンダーの画面" loading="lazy">
+        <img class="feature-detail feature-detail-life" src="img/hp/tyd-life.png" width="975" height="1195" alt="一生を年代で分けた画面" loading="lazy">
+      </li>
+      <li class="feature">
+        <div class="feature-copy">
+          <span class="feature-number">05.</span>
+          <h3 lang="en">Lock</h3>
+          <p>お金の目標と次にやることを、ロック画面に。</p>
+        </div>
+        <img class="feature-screen" src="img/hp/tyd-lock.png" width="800" height="1735" alt="時計と目標が入ったロック画面" loading="lazy">
+      </li>
+    </ol>
+
+    <section class="clear">
+      <div>
+        <h2 lang="en">Clear!</h2>
+        <p>その日の写真を残せる。</p>
+      </div>
+      <img src="img/hp/tyd-morning.png" width="788" height="758" alt="朝日と山の絵" loading="lazy">
+    </section>
+
+    <section class="spec">
+      <h2 lang="en">Spec</h2>
+      <dl>
+        <dt>使えるもの</dt>
+        <dd>スマホとパソコンのブラウザ</dd>
+        <dt>言語</dt>
+        <dd>日本語・<span lang="en">English</span></dd>
+        <dt>データ</dt>
+        <dd>この端末の中だけ</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-title" lang="en">The youngest day</div>
+    <span class="status">制作中</span>
+    <a class="home-link" href="index.html" lang="en">Kota Uezu</a>
+  </footer>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!window.fbq)return;
+  if(a.href.indexOf('line.me')>-1)fbq('track','Lead',{content_name:document.title});
+  else if(a.href.indexOf('mailto:')===0||a.href.indexOf('instagram.com')>-1)fbq('track','Contact',{content_name:document.title});
+},true);
+</script>
+</body>
+</html>
