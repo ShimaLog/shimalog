@@ -168,7 +168,8 @@
 
     .wedding { margin-top: var(--section-space); }
     .wedding-intro { margin-bottom: 40px; }
-    .wedding-intro h2 { margin-bottom: 16px; font: 500 40px/1.2 var(--display); }
+    .wedding-intro h2, .contact h2 { font: 500 40px/1.2 var(--display); }
+    .wedding-intro h2 { margin-bottom: 16px; }
 
     .wedding-video { width: 70vw; margin-left: var(--inset); }
     .wedding-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 140px; margin-top: 56px; }
@@ -179,11 +180,28 @@
     .price { margin-top: 4px; font-size: 16px; font-weight: 500; }
     .services-contact { margin-top: 56px; }
     .service-rates .services-contact { margin-top: 24px; }
+    .contact-button {
+      box-sizing: border-box;
+      min-height: 48px;
+      padding: 14px 40px;
+      border: 1px solid var(--ink);
+      font: 500 22px var(--display);
+      text-decoration: none;
+    }
+    .contact-button:hover,
+    .contact-button:focus-visible {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .contact-button:focus-visible { outline-color: var(--ink); }
+
     .contact {
       margin-top: var(--closing-space);
       padding-bottom: var(--closing-space);
+      scroll-margin-top: 32px;
       text-align: left;
     }
+    .contact h2 { margin-bottom: 32px; }
     .contact dl {
       display: grid;
       grid-template-columns: 110px minmax(0, 1fr);
@@ -193,7 +211,7 @@
     }
     .contact dt { font: 500 18px var(--display); }
     .contact dd { margin: 0; overflow-wrap: anywhere; }
-    .services-contact a, .contact a { font-size: 20px; }
+    .contact a { font-size: 20px; }
 
     @media (max-width: 640px) {
       :root {
@@ -224,7 +242,8 @@
       #flow h2 { margin-bottom: 28px; }
       .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
       .wedding-intro { margin-bottom: 28px; }
-      .wedding-intro h2 { font-size: 32px; }
+      .wedding-intro h2, .contact h2 { font-size: 32px; }
+      .contact h2 { margin-bottom: 24px; }
       .wedding-video { width: 100vw; margin-left: 0; }
       .wedding-photos { gap: 56px; }
       .cape-photo { width: 100vw; }
@@ -279,7 +298,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       <a href="#wedding"><span lang="en">Wedding</span><span class="rate">59,800円〜</span></a>
       <p class="price-note">金額は目安</p>
       <div class="services-contact">
-        <a href="https://line.me/R/ti/p/@009yvklo">LINEで相談する</a>
+        <a class="contact-button" href="#contact" lang="en">Contact</a>
       </div>
     </nav>
 
@@ -353,7 +372,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       </ol>
 
       <div class="services-contact">
-        <a href="https://line.me/R/ti/p/@009yvklo">LINEで相談する</a>
+        <a class="contact-button" href="#contact" lang="en">Contact</a>
       </div>
     </section>
 
@@ -378,14 +397,17 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       </div>
     </section>
 
-    <div class="contact inset">
+    <section id="contact" class="contact inset">
+      <h2 lang="en">Contact</h2>
       <dl>
         <dt lang="en">Instagram</dt>
         <dd><a href="https://www.instagram.com/kotauezu/">@kotauezu</a></dd>
         <dt lang="en">Mail</dt>
         <dd><a href="mailto:shimalog24@gmail.com">shimalog24@gmail.com</a></dd>
+        <dt lang="en">LINE</dt>
+        <dd><a href="https://line.me/R/ti/p/@009yvklo">@009yvklo</a></dd>
       </dl>
-    </div>
+    </section>
   </main>
 
   <script>
