@@ -22,6 +22,7 @@
       --bg: #FFFFFF;
       --ink: #14201F;
       --display: "Cormorant Garamond", serif;
+      --num: var(--head);
       --head: "Shippori Mincho", serif;
       --body: "Zen Kaku Gothic New", sans-serif;
       --inset: 8vw;
@@ -69,6 +70,7 @@
 
     .site-nav {
       display: flex;
+      flex-wrap: wrap;
       gap: 28px;
       font-size: 14px;
       font-weight: 500;
@@ -95,8 +97,11 @@
 
     .service-rates > a:last-of-type { border-bottom: 1px solid currentColor; }
     .service-rates > a:hover { text-decoration: underline; }
-    .rate { font: 500 18px/1.4 var(--body); white-space: nowrap; }
-    .price-note { margin-top: 16px; font-size: 13px; }
+    .service-rates > a > :first-child { min-width: 0; overflow-wrap: anywhere; }
+    .rate { flex-shrink: 0; font: 500 18px/1.4 var(--head); white-space: nowrap; }
+    .rate, .price, .flow-number { font-variant-numeric: lining-nums tabular-nums; }
+    .num { font-family: var(--num); font-size: 1.35em; line-height: 0; }
+    .yen { font-feature-settings: "palt"; margin-right: -.08em; }
 
     .service-section, #wedding { scroll-margin-top: 24px; }
     .service-section { margin-top: 160px; }
@@ -106,8 +111,9 @@
       font: 500 32px/1.4 var(--head);
     }
 
-    .film-work, .site-work { margin-top: 40px; }
+    .film-work, .site-work { margin-top: 48px; }
     .work-heading { margin-bottom: 16px; }
+    .work-label { margin-bottom: 10px; font: 500 15px/1.4 var(--head); }
     .work-heading h3 { font: 500 24px/1.2 var(--display); }
     .film-screen { position: relative; }
 
@@ -158,13 +164,66 @@
     .flow-steps {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 24px;
       padding: 0;
-      list-style-position: inside;
-      font: 500 18px/1.4 var(--head);
+      border-block: 1px solid currentColor;
+      list-style: none;
+      counter-reset: step;
+      font: 500 20px/1.4 var(--head);
+      overflow-wrap: normal;
     }
 
-    .flow-steps li::marker { font: 500 24px var(--display); }
+    .flow-steps li {
+      min-width: 0;
+      padding-block: 28px;
+      counter-increment: step;
+    }
+
+    .flow-steps li + li {
+      padding-inline-start: 24px;
+      border-inline-start: 1px solid currentColor;
+    }
+
+    .flow-number {
+      display: block;
+      margin-bottom: 36px;
+      font-family: var(--num);
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .flow-number::before { content: counter(step); }
+
+    .flow-main {
+      display: block;
+      word-break: normal;
+      line-break: strict;
+    }
+
+    .flow-title, .flow-text {
+      display: block;
+      margin: 0;
+    }
+
+    .flow-text {
+      margin-top: 12px;
+      font: 400 15px/1.7 var(--body);
+    }
+
+    @media (max-width: 1239px) {
+      .flow-steps { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+      .flow-steps li {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        align-items: start;
+        box-sizing: border-box;
+        padding-block: 20px;
+        border-top: 1px solid currentColor;
+      }
+
+      .flow-steps li + li { padding-inline-start: 0; border-inline-start: 0; }
+      .flow-number { margin-bottom: 0; font-size: 34px; line-height: 28px; }
+      .flow-text { margin-top: 4px; }
+    }
 
     .wedding { margin-top: var(--section-space); }
     .wedding-intro { margin-bottom: 40px; }
@@ -177,9 +236,9 @@
 
     .shore-photo { width: 42vw; margin-left: 14vw; }
     .wedding-link { margin-top: 40px; }
-    .price { margin-top: 4px; font-size: 16px; font-weight: 500; }
+    .price { margin-top: 4px; font: 500 16px/1.9 var(--head); }
     .services-contact { margin-top: 56px; }
-    .service-rates .services-contact { margin-top: 24px; }
+    .service-rates .services-contact { margin-top: 32px; }
     .contact-button {
       box-sizing: border-box;
       min-height: 48px;
@@ -237,16 +296,15 @@
         margin-left: 0;
       }
 
-      .site-work-pc { width: 100vw; align-self: flex-start; }
+      .site-work-pc { width: 100%; align-self: flex-start; }
       .site-work-sp { width: 52vw; margin-right: 6vw; }
       #flow h2 { margin-bottom: 28px; }
-      .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
       .wedding-intro { margin-bottom: 28px; }
       .wedding-intro h2, .contact h2 { font-size: 32px; }
       .contact h2 { margin-bottom: 24px; }
-      .wedding-video { width: 100vw; margin-left: 0; }
       .wedding-photos { gap: 56px; }
-      .cape-photo { width: 100vw; }
+      .wedding-video { width: 100%; margin-left: 0; }
+      .cape-photo { width: 100%; }
 
       .shore-photo { width: 88vw; margin-left: 0; justify-self: end; }
     }
@@ -292,11 +350,10 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
     </div>
 
     <nav class="service-rates inset" aria-label="サービスと料金">
-      <a href="#movie"><span>ブランディングムービー</span><span class="rate">20万円〜</span></a>
-      <a href="#shooting"><span>その他の撮影</span><span class="rate">5万円〜</span></a>
-      <a href="#site"><span>LP・サイト制作</span><span class="rate">8万円〜</span></a>
-      <a href="#wedding"><span lang="en">Wedding</span><span class="rate">59,800円〜</span></a>
-      <p class="price-note">金額は目安</p>
+      <a href="#movie"><span>ブランディングムービー</span><span class="rate"><span class="num"><span class="yen">￥</span>200,000〜</span></span></a>
+      <a href="#shooting"><span>その他の撮影</span><span class="rate"><span class="num"><span class="yen">￥</span>50,000〜</span></span></a>
+      <a href="#site"><span>LP・サイト制作</span><span class="rate"><span class="num"><span class="yen">￥</span>80,000〜</span></span></a>
+      <a href="#wedding"><span lang="en">Wedding</span><span class="rate"><span class="num"><span class="yen">￥</span>59,800〜</span></span></a>
       <div class="services-contact">
         <a class="contact-button" href="#contact" lang="en">Contact</a>
       </div>
@@ -307,11 +364,12 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
         <h2 id="movie-title">ブランディングムービー</h2>
         <p>会社やお店の紹介、求人、代表やスタッフのインタビュー</p>
         <p>企画、撮影、編集までまとめて担当</p>
-        <p class="price">20万円〜</p>
+        <p class="price"><span class="num"><span class="yen">￥</span>200,000〜</span></p>
       </div>
 
       <figure class="film-work">
         <div class="work-heading inset">
+          <p class="work-label">制作事例</p>
           <h3 lang="en">Interview &amp; Event</h3>
           <p id="festival-caption">訪問看護ステーションの代表インタビューとお祭り</p>
         </div>
@@ -332,7 +390,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       <h2 id="shooting-title">その他の撮影</h2>
       <p>イベント、お店、商品、リール等SNSコンテンツ制作</p>
       <p>写真だけ、映像だけもOK</p>
-      <p class="price">5万円〜</p>
+      <p class="price"><span class="num"><span class="yen">￥</span>50,000〜</span></p>
     </section>
 
     <section id="site" class="service-section" aria-labelledby="site-title">
@@ -340,11 +398,12 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
         <h2 id="site-title">LP・サイト制作</h2>
         <p>お店や宿の紹介ページ</p>
         <p>写真や映像の撮影とまとめて引き受けます</p>
-        <p class="price">8万円〜</p>
+        <p class="price"><span class="num"><span class="yen">￥</span>80,000〜</span></p>
       </div>
 
       <section class="site-work" aria-labelledby="site-work-title">
         <div class="work-heading inset">
+          <p class="work-label">制作事例</p>
           <h3 id="site-work-title" lang="en">YASUMIBA Okinawa Uruma</h3>
           <p>うるま市の一棟貸しの宿</p>
         </div>
@@ -363,12 +422,12 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
 
     <section id="flow" class="service-section inset" aria-labelledby="flow-title">
       <h2 id="flow-title">制作の流れ</h2>
-      <ol class="flow-steps">
-        <li>相談</li>
-        <li>打ち合わせ</li>
-        <li>構成と見積もり</li>
-        <li>撮影・制作</li>
-        <li>確認して納品</li>
+      <ol class="flow-steps" role="list">
+        <li><span class="flow-number" aria-hidden="true"></span><div class="flow-main"><p class="flow-title">相談</p><p class="flow-text">目的、予算、希望の時期</p></div></li>
+        <li><span class="flow-number" aria-hidden="true"></span><div class="flow-main"><p class="flow-title">打ち合わせ</p><p class="flow-text">誰に、何を伝えるか</p></div></li>
+        <li><span class="flow-number" aria-hidden="true"></span><div class="flow-main"><p class="flow-title">構成と見積もり</p><p class="flow-text">企画書と見積書をお渡し</p></div></li>
+        <li><span class="flow-number" aria-hidden="true"></span><div class="flow-main"><p class="flow-title">撮影・制作</p><p class="flow-text">当日の流れは事前にお渡し</p></div></li>
+        <li><span class="flow-number" aria-hidden="true"></span><div class="flow-main"><p class="flow-title">確認して納品</p><p class="flow-text">初稿を確認、直して納品</p></div></li>
       </ol>
 
       <div class="services-contact">
@@ -380,7 +439,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       <div class="wedding-intro inset">
         <h2 id="wedding-title" lang="en">Wedding</h2>
         <p>沖縄での前撮り。写真だけ、映像だけもOK</p>
-        <p class="price">59,800円〜</p>
+        <p class="price"><span class="num"><span class="yen">￥</span>59,800〜</span></p>
       </div>
       <video class="wedding-video" controls playsinline preload="none" poster="img/hp/wedding-poster.jpg" aria-labelledby="wedding-title">
         <source src="img/wedding/portfolio-0830.mp4" type="video/mp4">
