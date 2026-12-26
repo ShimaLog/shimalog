@@ -16,6 +16,11 @@
   <meta property="og:title" content="Kota Uezu | 映像・写真">
   <meta property="og:description" content="沖縄の映像・写真。ブランディングムービー、その他の撮影、LP・サイト制作、Wedding。">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+    }
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Shippori+Mincho:wght@500&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
   <style>
     :root {
@@ -133,31 +138,64 @@
     }
 
     #gallery .gallery-row-1 { margin-top: 160px; }
-    #gallery .gallery-row-1 img { width: 44vw; margin-left: 28vw; }
-    #gallery .gallery-row-2 { margin-top: 220px; }
-    #gallery .gallery-row-2 img:first-child { width: 26vw; margin-left: 8vw; }
-    #gallery .gallery-row-2 img:last-child {
-      width: 50vw;
-      margin-top: 200px;
-      aspect-ratio: 1884 / 1217;
-      object-fit: cover;
-    }
+    #gallery .gallery-row-1 img { width: 26vw; margin-inline: auto; }
+    #gallery .gallery-row-2 { margin-top: 240px; }
     #gallery .gallery-row-3 { margin-top: 240px; }
-    #gallery .gallery-row-3 img { width: 100vw; }
+    #gallery .gallery-row-3 img:first-child { width: 48vw; }
+    #gallery .gallery-row-3 img:last-child { width: 28vw; margin-top: 260px; margin-right: 8vw; }
     #gallery .gallery-row-4 { margin-top: 240px; }
-    #gallery .gallery-row-4 img:first-child { width: 48vw; }
-    #gallery .gallery-row-4 img:last-child { width: 28vw; margin-top: 260px; margin-right: 8vw; }
-    #gallery .gallery-row-5 { margin-top: 144px; }
-    #gallery .gallery-row-5 img { width: 30vw; margin-left: 35vw; }
-    #gallery .gallery-row-6 { margin-top: 240px; }
-    #gallery .gallery-row-6 img { width: 62vw; margin-left: auto; }
-    #gallery .gallery-row-7 { margin-top: 160px; align-items: flex-end; }
-    #gallery .gallery-row-7 img:first-child { width: 22vw; margin-left: 14vw; }
-    #gallery .gallery-row-7 img:last-child { width: 46vw; margin-right: 4vw; }
-    #gallery .gallery-row-8 { margin-top: 260px; }
-    #gallery .gallery-row-8 img { width: 100vw; }
-    #gallery .gallery-row-9 { margin-top: 260px; margin-left: 38vw; }
-    #gallery .gallery-row-9 img { width: 24vw; }
+    #gallery .gallery-row-4 img { width: 62vw; margin-left: auto; }
+    #gallery .gallery-row-5 { margin-top: 200px; }
+    #gallery .gallery-row-5 img { width: 54vw; margin-left: 8vw; }
+    #gallery .gallery-row-6 { margin-top: 260px; }
+    #gallery .gallery-row-7 { margin-top: 260px; margin-left: 38vw; }
+    #gallery .gallery-row-7 img { width: 24vw; }
+    #gallery .gallery-full { overflow: hidden; }
+
+    @keyframes hero-zoom-out {
+      from { transform: scale(1.08); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes signature-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .motion .hero-photo {
+        animation: hero-zoom-out 7s cubic-bezier(.16,.6,.3,1);
+      }
+
+      .motion .signature {
+        animation: signature-fade-in 1.6s ease-out .5s backwards;
+      }
+
+      .motion #gallery img {
+        opacity: 0;
+        transition: opacity 1s ease-out;
+      }
+
+      .motion #gallery img.is-visible { opacity: 1; }
+
+      .motion #gallery .gallery-full img {
+        transform: scale(1.08);
+        transition: opacity 1s ease-out, transform 2.8s ease-out;
+      }
+
+      .motion #gallery .gallery-full img.is-visible { transform: scale(1); }
+    }
+
+    @media print {
+      .motion .hero-photo,
+      .motion .signature,
+      .motion #gallery img {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+    }
 
     .gallery-link {
       align-self: center;
@@ -244,12 +282,15 @@
     #contact { padding-bottom: 160px; }
 
     .contact-links {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: baseline;
+      row-gap: 12px;
+      margin: 0;
       font-size: 20px;
     }
+    .contact-links dt { font: 500 18px var(--display); }
+    .contact-links dd { margin: 0; overflow-wrap: anywhere; }
 
     @media (max-aspect-ratio: 5/4) {
       .signature { right: 6vw; left: auto; }
@@ -275,34 +316,23 @@
       #gallery .gallery-pair { flex-direction: column; align-items: flex-start; }
 
       #gallery .gallery-row-1 { margin-top: 72px; }
-      #gallery .gallery-row-1 img { width: 76vw; margin-left: 12vw; }
-      #gallery .gallery-row-2 { margin-top: 104px; }
-      #gallery .gallery-row-2 img:first-child { width: 56vw; margin-left: 6vw; }
-      #gallery .gallery-row-2 img:last-child { width: 100vw; margin-top: 40px; }
+      #gallery .gallery-row-1 img { width: 58vw; }
+      #gallery .gallery-row-2 { margin-top: 120px; }
       #gallery .gallery-row-3 { margin-top: 120px; }
-      #gallery .gallery-row-4 { margin-top: 120px; }
-      #gallery .gallery-row-4 img:first-child { width: 84vw; }
-      #gallery .gallery-row-4 img:last-child {
+      #gallery .gallery-row-3 img:first-child { width: 84vw; }
+      #gallery .gallery-row-3 img:last-child {
         width: 60vw;
         margin-top: 40px;
         margin-right: 6vw;
         align-self: flex-end;
       }
-      #gallery .gallery-row-5 { margin-top: 48px; }
-      #gallery .gallery-row-5 img { width: 68vw; margin-left: 16vw; }
-      #gallery .gallery-row-6 { margin-top: 112px; }
-      #gallery .gallery-row-6 img { width: 100vw; }
-      #gallery .gallery-row-7 { margin-top: 88px; }
-      #gallery .gallery-row-7 img:first-child { width: 50vw; margin-left: 6vw; }
-      #gallery .gallery-row-7 img:last-child {
-        width: 84vw;
-        margin-top: 40px;
-        margin-right: 0;
-        align-self: flex-end;
-      }
-      #gallery .gallery-row-8 { margin-top: 120px; }
-      #gallery .gallery-row-9 { margin-top: 120px; margin-left: 18vw; }
-      #gallery .gallery-row-9 img { width: 64vw; }
+      #gallery .gallery-row-4 { margin-top: 112px; }
+      #gallery .gallery-row-4 img { width: 100vw; }
+      #gallery .gallery-row-5 { margin-top: 72px; }
+      #gallery .gallery-row-5 img { width: 84vw; margin-left: auto; }
+      #gallery .gallery-row-6 { margin-top: 120px; }
+      #gallery .gallery-row-7 { margin-top: 120px; margin-left: 18vw; }
+      #gallery .gallery-row-7 img { width: 64vw; }
       .gallery-link {
         margin-top: 72px;
         font-size: 24px;
@@ -337,7 +367,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
 </head>
 <body>
   <header class="hero">
-    <img class="hero-photo" src="img/hp/f26.jpg" alt="青緑の海に伸びる桟橋とその影" width="2000" height="1333" fetchpriority="high">
+    <img class="hero-photo" src="img/hp/f22.jpg" alt="上から見た岬と浅瀬" width="2000" height="1333" fetchpriority="high">
     <nav class="hero-nav">
       <a href="gallery.html" lang="en">Gallery</a>
       <a href="service.html" lang="en">Service</a>
@@ -353,33 +383,25 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
   <main>
     <section id="gallery" aria-label="Gallery">
       <div class="gallery-row-1">
-        <img src="img/hp/f18.jpg" alt="車の窓越しに見た海沿いの低い太陽" width="2000" height="1333" loading="lazy">
-      </div>
-      <div class="gallery-row-2 gallery-pair">
         <img src="img/hp/f17.jpg" alt="木陰の向こうの砂浜と海" width="1599" height="2000" loading="lazy">
-        <img src="img/hp/f16.jpg" alt="砂浜と青い海" width="1876" height="1209" loading="lazy">
       </div>
-      <div class="gallery-row-3">
+      <div class="gallery-row-2 gallery-full">
         <img src="img/hp/f08.jpg" alt="岬と青緑の入り江" width="2000" height="1293" loading="lazy">
       </div>
-      <div class="gallery-row-4 gallery-pair">
+      <div class="gallery-row-3 gallery-pair">
         <img src="img/hp/f04.jpg" alt="浜辺の赤と緑のパラソル" width="2000" height="1293" loading="lazy">
         <img src="img/hp/f11.jpg" alt="青空を背にした赤瓦の屋根" width="1599" height="2000" loading="lazy">
       </div>
-      <div class="gallery-row-5">
-        <img src="img/hp/f13.jpg" alt="石垣の城壁と階段" width="1575" height="2000" loading="lazy">
-      </div>
-      <div class="gallery-row-6">
+      <div class="gallery-row-4">
         <img src="img/hp/f02.jpg" alt="青とオレンジの壁の前の車" width="2000" height="1293" loading="lazy">
       </div>
-      <div class="gallery-row-7 gallery-pair">
-        <img src="img/hp/f20.jpg" alt="青空に立つ矢印形の看板" width="1599" height="2000" loading="lazy">
-        <img src="img/hp/f22.jpg" alt="上から見た岩と浅瀬" width="2000" height="1333" loading="lazy">
+      <div class="gallery-row-5">
+        <img src="img/hp/f26.jpg" alt="青緑の海に伸びる橋とその影" width="2000" height="1333" loading="lazy">
       </div>
-      <div class="gallery-row-8">
+      <div class="gallery-row-6 gallery-full">
         <img src="img/hp/f28.jpg" alt="オレンジ色の空と道路、橋の塔" width="2000" height="1333" loading="lazy">
       </div>
-      <div class="gallery-row-9">
+      <div class="gallery-row-7">
         <img src="img/hp/f31.jpg" alt="星空の下、水面に立つ木" width="1496" height="1896" loading="lazy">
       </div>
       <a class="gallery-link" href="gallery.html" lang="en">Gallery</a>
@@ -425,12 +447,43 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
 
     <section id="contact" class="info-section">
       <h2 lang="en">Contact</h2>
-      <div class="contact-links">
-        <a href="https://www.instagram.com/kotauezu/" aria-label="Instagram @kotauezu">@kotauezu</a>
-        <a href="mailto:shimalog24@gmail.com">shimalog24@gmail.com</a>
-      </div>
+      <dl class="contact-links">
+        <dt lang="en">Instagram</dt>
+        <dd><a href="https://www.instagram.com/kotauezu/">@kotauezu</a></dd>
+        <dt lang="en">Mail</dt>
+        <dd><a href="mailto:shimalog24@gmail.com">shimalog24@gmail.com</a></dd>
+      </dl>
     </section>
   </main>
+  <script>
+    if (document.documentElement.classList.contains('motion')) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+
+          const image = entry.target;
+          observer.unobserve(image);
+
+          function reveal() {
+            image.classList.add('is-visible');
+            image.removeEventListener('load', reveal);
+            image.removeEventListener('error', reveal);
+          }
+
+          if (image.complete) {
+            reveal();
+          } else {
+            image.addEventListener('load', reveal);
+            image.addEventListener('error', reveal);
+          }
+        }
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+
+      for (const image of document.querySelectorAll('#gallery img')) {
+        observer.observe(image);
+      }
+    }
+  </script>
 <script>
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');

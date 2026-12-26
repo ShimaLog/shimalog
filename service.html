@@ -83,7 +83,7 @@
 
     .service-rates { max-width: 760px; margin-top: 88px; }
 
-    .service-rates a {
+    .service-rates > a {
       display: flex;
       justify-content: space-between;
       gap: 16px;
@@ -93,8 +93,8 @@
       text-decoration: none;
     }
 
-    .service-rates a:last-of-type { border-bottom: 1px solid currentColor; }
-    .service-rates a:hover { text-decoration: underline; }
+    .service-rates > a:last-of-type { border-bottom: 1px solid currentColor; }
+    .service-rates > a:hover { text-decoration: underline; }
     .rate { font: 500 18px/1.4 var(--body); white-space: nowrap; }
     .price-note { margin-top: 16px; font-size: 13px; }
 
@@ -107,6 +107,8 @@
     }
 
     .film-work, .site-work { margin-top: 40px; }
+    .work-heading { margin-bottom: 16px; }
+    .work-heading h3 { font: 500 24px/1.2 var(--display); }
     .film-screen { position: relative; }
 
     .film-screen video,
@@ -118,7 +120,6 @@
 
     .film-screen video, .wedding-video { display: block; }
     .caption { margin-top: 24px; }
-    .caption h3 { font: 500 24px/1.2 var(--display); }
     .credits { margin-top: 8px; font-size: 13px; }
     .case { margin-top: 20px; max-width: 44em; }
 
@@ -173,28 +174,25 @@
     .wedding-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 140px; margin-top: 56px; }
     .cape-photo { width: 58vw; justify-self: end; }
 
-    .wedding-pair {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding-inline: 14vw 6vw;
-    }
-
-    .gate-photo { width: 24vw; }
-    .shore-photo { width: 42vw; }
-    .ring-photo { width: 40vw; margin-left: 30vw; }
+    .shore-photo { width: 42vw; margin-left: 14vw; }
     .wedding-link { margin-top: 40px; }
     .price { margin-top: 4px; font-size: 16px; font-weight: 500; }
     .services-contact { margin-top: 56px; }
+    .service-rates .services-contact { margin-top: 24px; }
     .contact {
       margin-top: var(--closing-space);
       padding-bottom: var(--closing-space);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
       text-align: left;
     }
+    .contact dl {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: baseline;
+      row-gap: 12px;
+      margin: 0;
+    }
+    .contact dt { font: 500 18px var(--display); }
+    .contact dd { margin: 0; overflow-wrap: anywhere; }
     .services-contact a, .contact a { font-size: 20px; }
 
     @media (max-width: 640px) {
@@ -210,11 +208,10 @@
       .intro h1 { font-size: 40px; }
       .message { font-size: 16px; }
       .service-rates { margin-top: 56px; }
-      .service-rates a { min-height: 60px; font-size: 18px; }
+      .service-rates > a { min-height: 60px; font-size: 18px; }
       .rate { font-size: 16px; }
       .service-section { margin-top: 96px; }
       .service-section h2 { font-size: 26px; }
-      .film-work, .site-work { margin-top: 28px; }
 
       .site-work-images {
         flex-direction: column;
@@ -232,16 +229,7 @@
       .wedding-photos { gap: 56px; }
       .cape-photo { width: 100vw; }
 
-      .wedding-pair {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 40px;
-        padding-inline: 6vw 0;
-      }
-
-      .gate-photo { width: 58vw; }
-      .shore-photo { width: 88vw; align-self: flex-end; }
-      .ring-photo { width: 72vw; margin-left: 14vw; }
+      .shore-photo { width: 88vw; margin-left: 0; justify-self: end; }
     }
     @media (max-width: 360px) {
       #movie h2,
@@ -290,6 +278,9 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       <a href="#site"><span>LP・サイト制作</span><span class="rate">8万円〜</span></a>
       <a href="#wedding"><span lang="en">Wedding</span><span class="rate">59,800円〜</span></a>
       <p class="price-note">金額は目安</p>
+      <div class="services-contact">
+        <a href="https://line.me/R/ti/p/@009yvklo">LINEで相談する</a>
+      </div>
     </nav>
 
     <section id="movie" class="service-section" aria-labelledby="movie-title">
@@ -301,6 +292,10 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       </div>
 
       <figure class="film-work">
+        <div class="work-heading inset">
+          <h3 lang="en">Interview &amp; Event</h3>
+          <p id="festival-caption">訪問看護ステーションの代表インタビューとお祭り</p>
+        </div>
         <div class="film-screen">
           <video id="festival-video" muted loop playsinline preload="metadata" poster="img/hp/festival-poster.jpg" aria-labelledby="festival-caption">
             <source src="img/hp/festival.mp4" type="video/mp4">
@@ -308,8 +303,6 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
           <button class="film-toggle" type="button" aria-controls="festival-video">再生</button>
         </div>
         <figcaption class="caption inset">
-          <h3 lang="en">Interview &amp; Event</h3>
-          <p id="festival-caption">訪問看護ステーションの代表インタビューとお祭り</p>
           <p class="credits">企画・インタビュー・撮影・編集</p>
           <p class="case">訪問看護は、困ってから知る人がほとんど。困る前に顔を合わせておきたくて開いたお祭りです。代表の話を軸に、当日の様子をつなぎました。</p>
         </figcaption>
@@ -332,13 +325,15 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       </div>
 
       <section class="site-work" aria-labelledby="site-work-title">
+        <div class="work-heading inset">
+          <h3 id="site-work-title" lang="en">YASUMIBA Okinawa Uruma</h3>
+          <p>うるま市の一棟貸しの宿</p>
+        </div>
         <div class="site-work-images">
           <img class="site-work-pc" src="img/hp/yasumiba-pc.jpg" alt="YASUMIBA Okinawa Uruma のページ（パソコン）" width="2000" height="1250" loading="lazy">
           <img class="site-work-sp" src="img/hp/yasumiba-sp.jpg" alt="YASUMIBA Okinawa Uruma のページ（スマホ）" width="780" height="1688" loading="lazy">
         </div>
         <div class="caption inset">
-          <h3 id="site-work-title" lang="en">YASUMIBA Okinawa Uruma</h3>
-          <p>うるま市の一棟貸しの宿</p>
           <p class="credits">企画・デザイン・制作</p>
           <p class="case">うるま市は、通り過ぎる人が多い場所。宿の部屋だけでなく、まわりの見どころや離島、地域の行事も載せて、泊まって巡れるページにしました。</p>
           <p class="credits">日本語・英語</p>
@@ -376,11 +371,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       </div>
       <div class="wedding-photos">
         <img class="cape-photo" src="img/hp/wedding-05.jpg" alt="岬の先に立つお二人" width="1920" height="1279" loading="lazy">
-        <div class="wedding-pair">
-          <img class="gate-photo" src="img/hp/wedding-03.jpg" alt="石の門に立つお二人" width="1280" height="1920" loading="lazy">
-          <img class="shore-photo" src="img/hp/wedding-08.jpg" alt="波打ち際を歩くお二人" width="1920" height="1280" loading="lazy">
-        </div>
-        <img class="ring-photo" src="img/hp/wedding-06.jpg" alt="指輪をはめた手" width="1920" height="1280" loading="lazy">
+        <img class="shore-photo" src="img/hp/wedding-08.jpg" alt="波打ち際を歩くお二人" width="1920" height="1280" loading="lazy">
       </div>
       <div class="wedding-link inset">
         <a href="wedding.html">料金と当日の流れはこちら</a>
@@ -388,8 +379,12 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
     </section>
 
     <div class="contact inset">
-      <a href="https://www.instagram.com/kotauezu/" aria-label="Instagram @kotauezu">@kotauezu</a>
-      <a href="mailto:shimalog24@gmail.com">shimalog24@gmail.com</a>
+      <dl>
+        <dt lang="en">Instagram</dt>
+        <dd><a href="https://www.instagram.com/kotauezu/">@kotauezu</a></dd>
+        <dt lang="en">Mail</dt>
+        <dd><a href="mailto:shimalog24@gmail.com">shimalog24@gmail.com</a></dd>
+      </dl>
     </div>
   </main>
 
