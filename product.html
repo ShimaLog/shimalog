@@ -6,6 +6,9 @@
   <title>The youngest day | Kota Uezu</title>
   <meta name="description" content="今日が一番若い日。やりたいことに、あといくら、あと何時間必要かがわかる人生設計ツール。">
   <link rel="canonical" href="https://shimalog.github.io/shimalog/product">
+  <link rel="alternate" hreflang="ja" href="https://shimalog.github.io/shimalog/product">
+  <link rel="alternate" hreflang="en" href="https://shimalog.github.io/shimalog/product-en">
+  <link rel="alternate" hreflang="x-default" href="https://shimalog.github.io/shimalog/product-en">
   <meta property="og:url" content="https://shimalog.github.io/shimalog/product">
   <meta property="og:image" content="https://shimalog.github.io/shimalog/img/og/hp-product.jpg">
   <meta property="og:image:width" content="1200">
@@ -71,6 +74,29 @@
       outline: var(--rule);
       outline-offset: 4px;
     }
+
+    .language-switch {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 4px;
+      margin-left: auto;
+      font-size: 12px;
+    }
+
+    .language-switch [lang] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--ink);
+      text-underline-offset: 4px;
+    }
+
+    .language-switch [aria-current] { box-shadow: inset 0 -2px var(--ink); }
+    .language-switch a:focus-visible { outline: var(--rule); }
 
     .start {
       display: flex;
@@ -146,6 +172,10 @@
       column-gap: 24px;
       max-width: 100%;
       margin-left: auto;
+    }
+
+    @media (600px < width < 800px) {
+      .hero { --copy-top: max(18svh, 106px); }
     }
 
     @media (max-width: 600px) {
@@ -702,6 +732,11 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
   <header class="hero">
     <div class="hero-top">
       <a class="home-link" href="index.html" lang="en">Kota Uezu</a>
+      <nav class="language-switch" aria-label="表示言語">
+        <span lang="ja" aria-current="true">日本語</span>
+        <span aria-hidden="true">/</span>
+        <a href="product-en.html" lang="en" hreflang="en">English</a>
+      </nav>
       <nav class="hero-nav" lang="en" aria-label="メニュー">
         <a href="gallery.html">Gallery</a>
         <a href="service.html">Service</a>
@@ -1403,6 +1438,8 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
     (() => {
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       const stories = Array.from(document.querySelectorAll('.story'));
+      const languageLink = document.querySelector('.language-switch a');
+      const languageTarget = languageLink.getAttribute('href');
       const [firstBoard, lastBoard] = document.querySelectorAll('.board');
       const firstMessage = firstBoard.querySelector('.msg');
       const lastMessage = lastBoard.querySelector('#want-message');
@@ -1538,6 +1575,8 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
           }
         }
         updateFirstBoard();
+        languageLink.setAttribute('href', languageTarget + (story === stories[0] && !updateHash && !location.hash
+          ? '' : `#${story.id}`));
 
         const title = story.querySelector('h2');
         setMessage(firstMessage, `「${title.textContent}」を えらんだ！`, title);
