@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The youngest day | Kota Uezu</title>
+  <meta name="description" content="今日が一番若い日。やりたいことに、あといくら、あと何時間必要かがわかる人生設計ツール。">
+  <link rel="canonical" href="https://shimalog.github.io/shimalog/product">
+  <link rel="alternate" hreflang="ja" href="https://shimalog.github.io/shimalog/product">
+  <link rel="alternate" hreflang="en" href="https://shimalog.github.io/shimalog/product-en">
+  <link rel="alternate" hreflang="x-default" href="https://shimalog.github.io/shimalog/product-en">
+  <meta property="og:url" content="https://shimalog.github.io/shimalog/product">
+  <meta property="og:image" content="https://shimalog.github.io/shimalog/img/og/hp-product.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kota Uezu">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="The youngest day | Kota Uezu">
+  <meta property="og:description" content="今日が一番若い日。やりたいことに、あといくら、あと何時間必要かがわかる人生設計ツール。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Press+Start+2P&amp;display=swap">
+  <style>
+    :root {
+      --paper: #F8EFDC;
+      --yellow: #F2B632;
+      --ink: #1E160C;
+      --brown: #5A3D08;
+      --rule: 2px solid var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/2 "DotGothic16", monospace;
+      word-break: normal;
+      overflow-wrap: normal;
+      line-break: strict;
+    }
+
+    h1, h2, p, ul, dl, dd { margin: 0; }
+
+    h1, h2 { font-weight: 400; }
+
+    h2 { font-size: 32px; }
+
+    :lang(en) { font-family: "Press Start 2P", monospace; }
+    p:lang(ja) { word-break: auto-phrase; }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      image-rendering: auto;
+    }
+
+    .home-link,
+    .hero-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .home-link:focus-visible,
+    .hero-nav a:focus-visible {
+      outline: var(--rule);
+      outline-offset: 4px;
+    }
+
+    .language-switch {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 4px;
+      margin-left: auto;
+      font-size: 12px;
+    }
+
+    .language-switch [lang] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--ink);
+      text-underline-offset: 4px;
+    }
+
+    .language-switch [aria-current] { box-shadow: inset 0 -2px var(--ink); }
+    .language-switch a:focus-visible { outline: var(--rule); }
+
+    .start {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .beta {
+      display: inline-block;
+      padding: 6px 12px;
+      border: var(--rule);
+      font-size: 14px;
+    }
+
+    .start-link {
+      display: inline-block;
+      width: fit-content;
+      min-height: 48px;
+      padding: 14px 36px;
+      border: var(--rule);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 18px;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .start-link:hover,
+    .start-link:focus-visible {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .hero {
+      --ground-height: 16svh;
+      --copy-top: max(18svh, 68px);
+      --title-size: clamp(32px, 5.6vw, 88px);
+      --subtitle-size: 24px;
+      --island-width: 38vw;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(48px, 1fr);
+      min-height: max(100svh, 560px);
+      padding-bottom: var(--ground-height);
+      background: var(--yellow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--ground-height);
+      background: var(--brown);
+    }
+
+    .hero-top {
+      grid-area: 1 / 1;
+      align-self: start;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      column-gap: 12px;
+      padding: 12px 6vw 0;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      column-gap: 24px;
+      max-width: 100%;
+      margin-left: auto;
+    }
+
+    @media (600px < width < 800px) {
+      .hero { --copy-top: max(18svh, 106px); }
+    }
+
+    @media (max-width: 600px) {
+      .hero { --copy-top: max(18svh, 132px); }
+
+      .hero-nav {
+        flex-basis: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        column-gap: 14px;
+        margin-left: 0;
+        white-space: nowrap;
+      }
+
+      .hero-nav a {
+        font-size: 11px;
+        /* Four seven-character labels plus three gaps at full spacing. */
+        letter-spacing: min(0px, calc((88vw - 350px) / 28));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .hero { --copy-top: max(18svh, 156px); }
+    }
+
+    @media (max-width: 360px) {
+      .hero-nav { column-gap: 10px; }
+
+      .hero-nav a {
+        font-size: 10px;
+        letter-spacing: min(0px, calc((88vw - 310px) / 28));
+      }
+    }
+
+    .hero-copy {
+      grid-area: 1 / 1;
+      align-self: start;
+      justify-self: start;
+      max-width: 88vw;
+      margin: var(--copy-top) 0 0 6vw;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: var(--title-size);
+      line-height: 1.5;
+    }
+
+    .hero-copy p {
+      margin-top: 32px;
+      font-size: var(--subtitle-size);
+    }
+
+    .hero-copy .hero-kind { margin-top: 0; }
+
+    .hero-copy .start-note {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .hero-copy p span {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .island {
+      grid-area: 2 / 1;
+      align-self: end;
+      justify-self: end;
+      width: auto;
+      max-width: var(--island-width);
+      max-height: max(90px, 32svh);
+      margin: 12px 6vw 0 0;
+      image-rendering: pixelated;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .hero { --island-width: 64vw; }
+    }
+
+    @media (min-width: 900px) {
+      .hero-copy .start-note { font-size: 15px; }
+
+      .hero {
+        --island-width: 38vw;
+        grid-template-columns: minmax(0, 1fr) var(--island-width);
+        grid-template-rows: auto auto;
+        column-gap: 4vw;
+        min-height: 0;
+        padding-inline: 6vw;
+      }
+
+      .hero-top {
+        grid-area: 1 / 1 / 2 / -1;
+        padding-inline: 0;
+      }
+
+      .hero-copy {
+        grid-area: 2 / 1;
+        max-width: 100%;
+        margin: 24px 0 32px;
+      }
+
+      .island {
+        grid-area: 2 / 2;
+        max-width: 100%;
+        max-height: none;
+        margin: 0;
+      }
+    }
+
+    .board, .play, .status { padding: 140px 6vw; }
+
+    .board-content, .scene, .status-content {
+      width: 100%;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .status h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .status h2 span {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .window {
+      border: 3px solid var(--ink);
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      background: var(--paper);
+    }
+
+    .board table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .board th, .board td, .status dl > div, .choice {
+      font-size: 22px;
+      line-height: 1.65;
+    }
+
+    .board th, .board td { padding: 12px clamp(10px, 3vw, 24px); }
+
+    .board th {
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .board thead th {
+      border-bottom: 1px dotted var(--ink);
+      font-size: 14px;
+    }
+
+    .board thead th:first-child { width: 52%; }
+
+    .board tr + tr > *,
+    .status dl > div + div { border-top: 1px dotted var(--ink); }
+
+    .board .msg { margin-top: 36px; }
+    .board .is-selected { background: var(--yellow); }
+
+    .board tbody tr { position: relative; }
+    .board tbody th { padding: 0; }
+
+    .board tbody :is(button, a) {
+      display: block;
+      width: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 12px clamp(10px, 3vw, 24px) 12px calc(clamp(10px, 3vw, 24px) + 1.25em);
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      cursor: pointer;
+    }
+
+    .board tbody a { text-decoration: none; }
+
+    .board tbody :is(button, a)::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
+    .board tbody :is(button, a):focus-visible { outline: none; }
+
+    .board tbody :is(button, a):focus-visible::after {
+      outline: var(--rule);
+      outline-offset: -3px;
+    }
+
+    .board-arrow {
+      position: absolute;
+      left: clamp(10px, 3vw, 24px);
+    }
+
+    .board .start { justify-content: center; margin-top: 32px; }
+
+    .want-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .want-form input {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 8px 12px;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .want-form input:focus {
+      box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 4px var(--ink);
+    }
+
+    .want-form .start-link {
+      appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    @media (width < 700px) {
+      .want-form .start-link {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    #want-preview {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 700px) {
+      .want-form { grid-template-columns: minmax(0, 1fr) auto; }
+    }
+
+    .msg {
+      --msg-padding-y: 32px;
+      position: relative;
+      min-height: calc(2lh + 2 * var(--msg-padding-y) + 6px);
+      padding: var(--msg-padding-y) 40px;
+      border: 3px solid var(--paper);
+      outline: 3px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 26px;
+      line-height: 1.9;
+    }
+
+    .msg-next {
+      position: absolute;
+      right: 12px;
+      bottom: 0;
+      font-size: 14px;
+    }
+
+    .msg:has(> .msg-line:only-of-type) {
+      min-height: calc(1lh + 2 * var(--msg-padding-y) + 6px);
+    }
+
+    .msg:has(> .msg-line:only-of-type) .msg-next { line-height: 1; }
+
+    .no-wrap {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .motion .start-arrow,
+    .motion .board-arrow,
+    .motion .msg-next { animation: blink 1s steps(1) infinite; }
+
+    @keyframes blink {
+      50% { visibility: hidden; }
+    }
+
+    .motion .msg-letter { visibility: hidden; }
+    .motion .msg-letter.is-visible { visibility: visible; }
+
+    .quest-heading, .items {
+      padding: 72px 6vw;
+      border-block: 12px solid var(--ink);
+      background: var(--yellow);
+      text-align: center;
+    }
+
+    .quest-heading h2 { margin-block: 16px; }
+
+    .play {
+      --scene-gap: 140px;
+      --continuation-gap: 64px;
+    }
+
+    @media (min-width: 900px) {
+      .play {
+        --scene-gap: 91px;
+        --continuation-gap: 41.6px;
+      }
+    }
+
+    .scene + .scene { margin-top: var(--scene-gap); }
+    .scene + .scene:not(:has(> .stamp)) { margin-top: var(--continuation-gap); }
+
+    .stamp {
+      width: fit-content;
+      margin: 0 auto 24px;
+      padding: 6px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .stamp:has(+ .foe) { margin-bottom: 0; }
+
+    .foe {
+      margin-block: 16px;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .tasks {
+      max-width: 520px;
+      margin: 0 auto 36px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tasks li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px clamp(10px, 3vw, 24px);
+    }
+
+    .tasks li + li { border-top: 1px dotted var(--ink); }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .progress span {
+      width: 18px;
+      height: 18px;
+      border: var(--rule);
+    }
+
+    .progress .is-done { background: var(--ink); }
+    .motion .progress:not(.is-complete) .is-new { background: transparent; }
+
+    .screen {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .screen-lock { max-width: 300px; }
+    .screen img { width: 100%; }
+    .screen + .msg { margin-top: -28px; }
+
+    .clear-title {
+      padding: 16px 4px;
+      font-size: 32px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .clear-images { position: relative; }
+    .clear-before { display: none; }
+
+    .motion .clear-before {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .motion .is-cleared .clear-before { animation: clear-screen 480ms steps(4) forwards; }
+
+    @keyframes clear-screen {
+      from { clip-path: inset(0 0 0 0); }
+      to { clip-path: inset(0 0 0 100%); }
+    }
+
+    .scene-choice {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: 24px;
+    }
+
+    .scene-choice > .stamp { grid-column: 1 / -1; }
+
+    .choice {
+      padding: 12px 16px;
+      border: 3px solid var(--paper);
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      background: var(--ink);
+      color: var(--paper);
+      list-style: none;
+    }
+
+    .choice li { white-space: pre; }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      max-width: 720px;
+      margin: 24px auto 0;
+    }
+
+    @media (min-width: 700px) {
+      .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .item {
+      padding: 16px;
+      border: 6px double var(--ink);
+      background: var(--paper);
+      text-align: left;
+    }
+
+    .item img { width: 100%; height: auto; }
+
+    .item h3 {
+      margin: 12px 0 0;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .items h3[lang="en"] { font-size: 15px; }
+
+    .item p { font-size: 16px; }
+
+    .status dl > div {
+      display: grid;
+      grid-template-columns: 36% minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px clamp(10px, 3vw, 24px);
+    }
+
+    .status dd span[lang="en"] { font: inherit; }
+
+    footer {
+      padding: 72px 8vw;
+      background: var(--yellow);
+    }
+
+    .footer-title { font-size: 20px; }
+
+    footer .home-link {
+      display: flex;
+      width: fit-content;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 800px) {
+      body { font-size: 16px; }
+      h2 { font-size: 24px; }
+      .hero { --subtitle-size: 18px; }
+
+      .board, .play, .status { padding-block: 88px; }
+      .quest-heading, .items { padding-block: 52px; }
+      .play {
+        --scene-gap: 88px;
+        --continuation-gap: 44px;
+      }
+
+      .board th, .board td, .status dl > div, .choice { font-size: 16px; }
+
+      .msg {
+        --msg-padding-y: 22px;
+        padding-inline: 20px;
+        font-size: 19px;
+      }
+
+      .scene-cost .msg-line:first-child { font-size: clamp(13px, 4.2vw, 19px); }
+
+      .foe { font-size: 18px; }
+
+      .clear-title { font-size: 20px; }
+
+      .scene-choice { grid-template-columns: minmax(0, 1fr); }
+      .choice { justify-self: end; margin-top: 24px; }
+
+      .footer-title { font-size: 15px; }
+    }
+
+    @media (max-width: 699px) {
+      .board thead th:first-child {
+        box-sizing: border-box;
+        width: 44%;
+      }
+      .board th, .board td { padding-inline: 6px; }
+      .board td { font-size: min(16px, 3.85vw); }
+      .board tbody :is(button, a) { padding-inline: calc(6px + 1.25em) 6px; }
+      .board-arrow { left: 6px; }
+    }
+
+    @media (max-width: 420px) {
+      .board tbody th { font-size: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion .start-arrow,
+      .motion .board-arrow,
+      .motion .msg-next { animation: none; }
+      .motion .progress:not(.is-complete) .is-new { background: var(--ink); }
+      .motion .msg-letter { visibility: visible; }
+      .motion .clear-before { display: none; }
+    }
+  </style>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1099764432582874');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <a class="home-link" href="index.html" lang="en">Kota Uezu</a>
+      <nav class="language-switch" aria-label="表示言語">
+        <span lang="ja" aria-current="true">日本語</span>
+        <span aria-hidden="true">/</span>
+        <a href="product-en.html" lang="en" hreflang="en">English</a>
+      </nav>
+      <nav class="hero-nav" lang="en" aria-label="メニュー">
+        <a href="gallery.html">Gallery</a>
+        <a href="service.html">Service</a>
+        <a href="product.html" aria-current="page">Product</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero-copy">
+      <h1 lang="en">The<br>youngest<br>day</h1>
+      <p>今日が一番若い日</p>
+      <p class="hero-kind"><span>やりたいことを</span><wbr><span>後回しに</span><wbr><span>しないための</span><wbr><span>人生設計ツール</span></p>
+      <div class="start">
+        <a class="start-link" href="https://app.the-youngest-day.workers.dev/"><span class="start-arrow" aria-hidden="true">▶</span> はじめる</a>
+        <span class="beta" lang="en">Beta</span>
+      </div>
+      <p class="start-note"><span class="no-wrap">無料・登録なし</span></p>
+    </div>
+    <img class="island" src="img/hp/tyd-island.png" width="425" height="292" alt="ドット絵の島" loading="lazy">
+  </header>
+
+  <main>
+    <section class="board">
+      <div class="board-content">
+        <h2 class="visually-hidden">やりたいこと</h2>
+        <div class="window">
+          <table>
+            <thead>
+              <tr><th scope="col">やりたいこと</th><th scope="col">いま</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-selected"><th scope="row"><button type="button" aria-controls="trip" aria-pressed="true"><span class="board-arrow" aria-hidden="true">▶</span><span class="no-wrap">友達と</span><wbr><span class="no-wrap">旅行に行く</span></button></th><td><span class="no-wrap">「いつか</span><wbr><span class="no-wrap">行こうね」で</span><wbr><span class="no-wrap">1年</span></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="weight" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">5kg痩せたい</span></button></th><td><span class="no-wrap">ズボンの</span><wbr><span class="no-wrap">ボタンが</span><wbr><span class="no-wrap">しまらない</span></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="side" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">副業で稼ぐ</span></button></th><td><span class="no-wrap">「副業 おすすめ」で</span><wbr><span class="no-wrap">検索して</span><wbr><span class="no-wrap">半年</span></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="save" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">10万円貯める</span></button></th><td><span class="no-wrap">給料日前日に</span><wbr><span class="no-wrap">口座残高</span><wbr><span class="no-wrap">800円</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="msg">
+          <p class="msg-line"><span class="no-wrap">「友達と</span><wbr><span class="no-wrap">旅行に行く」を</span> <span class="no-wrap">えらんだ！</span></p>
+          <span class="msg-next" aria-hidden="true">▼</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="trip">
+      <div class="quest-heading">
+        <p lang="en">Quest</p>
+        <h2><span class="no-wrap">友達と</span><wbr><span class="no-wrap">旅行に行く</span></h2>
+      </div>
+      <section class="play">
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2026年12月26日</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">「いつか</span> <span class="no-wrap">行こうね」が</span> <span class="no-wrap">あらわれた！</span></p>
+            <p class="msg-line"><span class="no-wrap">グループの</span> <span class="no-wrap">会話は</span> <span class="no-wrap">去年の</span> <span class="no-wrap">12月で</span> <span class="no-wrap">止まっている</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <ul class="window tasks" role="list">
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">1</span> <span class="no-wrap">日にちが</span> <span class="no-wrap">決まっていない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">2</span> <span class="no-wrap">いくら</span> <span class="no-wrap">かかるか</span> <span class="no-wrap">知らない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">3</span> <span class="no-wrap">お金が</span> <span class="no-wrap">残らない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">4</span> <span class="no-wrap">会社に</span> <span class="no-wrap">休みを</span> <span class="no-wrap">伝えていない</span></div></li>
+          </ul>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">まず</span> <span class="no-wrap">日にちを</span> <span class="no-wrap">送ろう！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">12月26日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">1</span> <span class="no-wrap">日にちが</span> <span class="no-wrap">決まっていない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd8-week.png" width="945" height="164" alt="週の予定" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">友達に</span> <span class="no-wrap">日にちを</span> <span class="no-wrap">送った</span></p>
+            <p class="msg-line"><span class="no-wrap">5月の</span> <span class="no-wrap">最後の</span> <span class="no-wrap">土日に</span> <span class="no-wrap">決まった！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち1つ 済み">
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">12月27日</span> <span class="no-wrap">9:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">2</span> <span class="no-wrap">いくら</span> <span class="no-wrap">かかるか</span> <span class="no-wrap">知らない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd6-time.png" width="872" height="895" alt="空き時間" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">日曜の朝が</span> <span class="no-wrap">真っ白！</span></p>
+            <p class="msg-line"><span class="no-wrap">飛行機と</span> <span class="no-wrap">宿を</span> <span class="no-wrap">調べた</span></p>
+            <p class="msg-line"><span class="no-wrap">ひとり</span> <span class="no-wrap">90,000円</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち2つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">12月27日</span> <span class="no-wrap">10:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">3</span> <span class="no-wrap">お金が</span> <span class="no-wrap">残らない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd9-gap1.png" width="889" height="122" alt="見直し前の旅費" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">このままだと</span> <span class="no-wrap">お金が</span> <span class="no-wrap">足りず</span> <span class="no-wrap">行けない！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene scene-cost">
+          <div class="screen">
+            <img src="img/hp/tyd9-cost.png" width="872" height="882" alt="支出の内訳" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">スマホと</span> <span class="no-wrap">サブスクを</span> <span class="no-wrap">見直した</span></p>
+            <p class="msg-line"><span class="no-wrap">毎月</span> <span class="no-wrap">9,000円</span> <span class="no-wrap">浮いた！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <div class="screen">
+            <img src="img/hp/tyd9-gap2.png" width="895" height="228" alt="見直し後の旅費" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">5月に</span> <span class="no-wrap">行ける！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち3つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年2月1日</span> <span class="no-wrap">7:30</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">4</span> <span class="no-wrap">会社に</span> <span class="no-wrap">休みを</span> <span class="no-wrap">伝えていない</span></p>
+          <div class="screen screen-lock">
+            <img src="img/hp/tyd10-lock-trip.png" width="789" height="985" alt="ロック画面" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">出勤前の</span> <span class="no-wrap">ロック画面に</span> <span class="no-wrap">出ていた</span></p>
+            <p class="msg-line"><span class="no-wrap">休みを</span> <span class="no-wrap">申請した！</span></p>
+            <p class="msg-line"><span class="no-wrap">上司の</span> <span class="no-wrap">返事は「いいよ」</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち4つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+          </div>
+        </div>
+
+        <div class="scene scene-choice">
+          <p class="stamp"><span class="no-wrap">2027年3月</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">友達が</span> <span class="no-wrap">増えた！</span></p>
+            <p class="msg-line"><span class="no-wrap">6人で</span> <span class="no-wrap">行くことに</span> <span class="no-wrap">なった！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <ul class="choice" role="list">
+            <li><span class="no-wrap">▶</span> <span class="no-wrap">書き直す</span></li>
+            <li><span class="no-wrap">　おわりにする</span></li>
+          </ul>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年5月</span></p>
+          <div class="screen">
+            <p class="clear-title" lang="en">Quest Clear!</p>
+            <div class="clear-images">
+              <img src="img/hp/tyd8-after.png" width="899" height="637" alt="旅の写真" loading="lazy">
+              <img class="clear-before" aria-hidden="true" src="img/hp/tyd8-before.png" width="899" height="637" alt="ドット絵の島" loading="lazy">
+            </div>
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">みんなで</span> <span class="no-wrap">行ってきた！</span></p>
+            <p class="msg-line"><span class="no-wrap">旅の写真を</span> <span class="no-wrap">手に入れた！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="story" id="weight">
+      <div class="quest-heading">
+        <p lang="en">Quest</p>
+        <h2><span class="no-wrap">5kg痩せたい</span></h2>
+      </div>
+      <section class="play">
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年1月</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">去年より</span> <span class="no-wrap">5kg</span> <span class="no-wrap">増えている</span></p>
+            <p class="msg-line"><span class="no-wrap">6月に</span> <span class="no-wrap">友達の</span> <span class="no-wrap">結婚式が</span> <span class="no-wrap">ある！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <ul class="window tasks" role="list">
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">1</span> <span class="no-wrap">運動する</span> <span class="no-wrap">時間が</span> <span class="no-wrap">ない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">2</span> <span class="no-wrap">きつくて</span> <span class="no-wrap">続かない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">3</span> <span class="no-wrap">1回</span> <span class="no-wrap">休むと</span> <span class="no-wrap">やめてしまう</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">4</span> <span class="no-wrap">夜に</span> <span class="no-wrap">アイスを</span> <span class="no-wrap">食べてしまう</span></div></li>
+          </ul>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">走れる</span> <span class="no-wrap">夜を</span> <span class="no-wrap">さがそう！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月8日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">1</span> <span class="no-wrap">運動する</span> <span class="no-wrap">時間が</span> <span class="no-wrap">ない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd6-time.png" width="872" height="895" alt="空き時間" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">夜の</span> <span class="no-wrap">9時が</span> <span class="no-wrap">真っ白！</span></p>
+            <p class="msg-line"><span class="no-wrap">いつも</span> <span class="no-wrap">テレビを</span> <span class="no-wrap">見ている</span> <span class="no-wrap">時間だ</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <div class="screen">
+            <img src="img/hp/tyd10-weekly.png" width="961" height="241" alt="週の予定" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">火・木・日は</span> <span class="no-wrap">走ることに</span> <span class="no-wrap">した！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち1つ 済み">
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月10日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">2</span> <span class="no-wrap">きつくて</span> <span class="no-wrap">続かない</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">3km</span> <span class="no-wrap">走った！</span></p>
+            <p class="msg-line"><span class="no-wrap">つぎの日</span> <span class="no-wrap">階段が</span> <span class="no-wrap">おりられない</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <div class="screen">
+            <img src="img/hp/tyd10-walk.png" width="841" height="216" alt="歩く予定" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">「駅まで</span> <span class="no-wrap">歩く」に</span> <span class="no-wrap">書き直した！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち2つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月19日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">3</span> <span class="no-wrap">1回</span> <span class="no-wrap">休むと</span> <span class="no-wrap">やめてしまう</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-wed.png" width="841" height="215" alt="変更した予定" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">雨！</span> <span class="no-wrap">きょうは</span> <span class="no-wrap">休み</span></p>
+            <p class="msg-line"><span class="no-wrap">あしたに</span> <span class="no-wrap">入れなおした！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち3つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2月1日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">4</span> <span class="no-wrap">夜に</span> <span class="no-wrap">アイスを</span> <span class="no-wrap">食べてしまう</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-ice.png" width="841" height="288" alt="アイスの予定" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">冷凍庫に</span> <span class="no-wrap">いつも</span> <span class="no-wrap">ある</span></p>
+            <p class="msg-line"><span class="no-wrap">アイスは</span> <span class="no-wrap">土曜だけに</span> <span class="no-wrap">した！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">4月1日</span> <span class="no-wrap">7:00</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd11-metric.png" width="895" height="485" alt="体重の記録。65kgから62kgになり、あと2kg" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">駅まで</span> <span class="no-wrap">30回</span> <span class="no-wrap">歩いた</span></p>
+            <p class="msg-line"><span class="no-wrap">3kg</span> <span class="no-wrap">減った！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち4つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年6月</span></p>
+          <div class="screen">
+            <p class="clear-title" lang="en">Quest Clear!</p>
+            <div class="clear-images">
+              <img src="img/hp/tyd10-c1.png" width="895" height="635" alt="ズボンのドット絵" loading="lazy">
+              <img class="clear-before" aria-hidden="true" src="img/hp/tyd8-before.png" width="899" height="637" alt="ドット絵の島" loading="lazy">
+            </div>
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">5kg</span> <span class="no-wrap">減った！</span></p>
+            <p class="msg-line"><span class="no-wrap">ズボンの</span> <span class="no-wrap">ボタンが</span> <span class="no-wrap">しまった！</span></p>
+            <p class="msg-line"><span class="no-wrap">結婚式に</span> <span class="no-wrap">間に合った！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="story" id="side">
+      <div class="quest-heading">
+        <p lang="en">Quest</p>
+        <h2><span class="no-wrap">副業で稼ぐ</span></h2>
+      </div>
+      <section class="play">
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年1月</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">また</span> <span class="no-wrap">検索している</span></p>
+            <p class="msg-line"><span class="no-wrap">出てくる</span> <span class="no-wrap">記事は</span> <span class="no-wrap">ぜんぶ</span> <span class="no-wrap">読んだ</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <ul class="window tasks" role="list">
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">1</span> <span class="no-wrap">会社で</span> <span class="no-wrap">やっていいか</span> <span class="no-wrap">知らない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">2</span> <span class="no-wrap">売れるものが</span> <span class="no-wrap">ない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">3</span> <span class="no-wrap">つくる</span> <span class="no-wrap">時間が</span> <span class="no-wrap">ない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">4</span> <span class="no-wrap">お客さんが</span> <span class="no-wrap">いない</span></div></li>
+          </ul>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">就業規則を</span> <span class="no-wrap">開こう！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月12日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">1</span> <span class="no-wrap">会社で</span> <span class="no-wrap">やっていいか</span> <span class="no-wrap">知らない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-rule.png" width="841" height="215" alt="就業規則の予定" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">就業規則に「副業は</span> <span class="no-wrap">届け出制」と</span> <span class="no-wrap">あった</span></p>
+            <p class="msg-line"><span class="no-wrap">つぎの日</span> <span class="no-wrap">届けを</span> <span class="no-wrap">出した！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち1つ 済み">
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月14日</span> <span class="no-wrap">22:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">2</span> <span class="no-wrap">売れるものが</span> <span class="no-wrap">ない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-ask.png" width="841" height="215" alt="依頼の記録" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">「シフト表</span> <span class="no-wrap">直して」と</span> <span class="no-wrap">3回</span> <span class="no-wrap">頼まれていた</span></p>
+            <p class="msg-line"><span class="no-wrap">出すものが</span> <span class="no-wrap">決まった！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち2つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月16日</span> <span class="no-wrap">7:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">3</span> <span class="no-wrap">つくる</span> <span class="no-wrap">時間が</span> <span class="no-wrap">ない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd6-time.png" width="872" height="895" alt="空き時間" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">土曜の</span> <span class="no-wrap">朝が</span> <span class="no-wrap">真っ白！</span></p>
+            <p class="msg-line"><span class="no-wrap">「Excelの</span> <span class="no-wrap">表を</span> <span class="no-wrap">直します</span> <span class="no-wrap">3,000円」を</span> <span class="no-wrap">出品！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち3つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2月8日</span> <span class="no-wrap">7:30</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">4</span> <span class="no-wrap">お客さんが</span> <span class="no-wrap">いない</span></p>
+          <div class="screen screen-lock">
+            <img src="img/hp/tyd10-lock-side.png" width="789" height="985" alt="ロック画面" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">3週間</span> <span class="no-wrap">注文なし</span></p>
+            <p class="msg-line"><span class="no-wrap">夜に</span> <span class="no-wrap">見本の</span> <span class="no-wrap">シフト表を</span> <span class="no-wrap">つくって</span> <span class="no-wrap">のせた！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年3月</span></p>
+          <div class="screen">
+            <p class="clear-title" lang="en">Quest Clear!</p>
+            <div class="clear-images">
+              <img src="img/hp/tyd10-c2.png" width="895" height="635" alt="シフト表のドット絵" loading="lazy">
+              <img class="clear-before" aria-hidden="true" src="img/hp/tyd8-before.png" width="899" height="637" alt="ドット絵の島" loading="lazy">
+            </div>
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">注文が</span> <span class="no-wrap">来た！</span></p>
+            <p class="msg-line"><span class="no-wrap">「お店の</span> <span class="no-wrap">シフト表を</span> <span class="no-wrap">直してほしい」</span></p>
+            <p class="msg-line"><span class="no-wrap">はじめての</span> <span class="no-wrap">3,000円！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち4つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="story" id="save">
+      <div class="quest-heading">
+        <p lang="en">Quest</p>
+        <h2><span class="no-wrap">10万円貯める</span></h2>
+      </div>
+      <section class="play">
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年1月</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">冷蔵庫から</span> <span class="no-wrap">変な音が</span> <span class="no-wrap">する！</span></p>
+            <p class="msg-line"><span class="no-wrap">もう直ぐ買い替えかな</span></p>
+            <p class="msg-line"><span class="no-wrap">ほしい</span> <span class="no-wrap">冷蔵庫は</span> <span class="no-wrap">10万円</span></p>
+            <p class="msg-line"><span class="no-wrap">貯金は</span> <span class="no-wrap">1万円</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <ul class="window tasks" role="list">
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">1</span> <span class="no-wrap">何に</span> <span class="no-wrap">使ったか</span> <span class="no-wrap">知らない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">2</span> <span class="no-wrap">毎月</span> <span class="no-wrap">いくら</span> <span class="no-wrap">貯めるか</span> <span class="no-wrap">決めていない</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">3</span> <span class="no-wrap">給料日前に</span> <span class="no-wrap">なくなる</span></div></li>
+            <li><span aria-hidden="true">□</span><div><span class="no-wrap">4</span> <span class="no-wrap">年末の</span> <span class="no-wrap">帰省で</span> <span class="no-wrap">消える</span></div></li>
+          </ul>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">支出を</span> <span class="no-wrap">書き出そう！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月10日</span> <span class="no-wrap">9:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">1</span> <span class="no-wrap">何に</span> <span class="no-wrap">使ったか</span> <span class="no-wrap">知らない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-cost.png" width="852" height="876" alt="支出の内訳" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">スマホが</span> <span class="no-wrap">8,000円！</span></p>
+            <p class="msg-line"><span class="no-wrap">見ていない</span> <span class="no-wrap">動画サービスが</span> <span class="no-wrap">2つ！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち1つ 済み">
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月10日</span> <span class="no-wrap">10:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">2</span> <span class="no-wrap">毎月</span> <span class="no-wrap">いくら</span> <span class="no-wrap">貯めるか</span> <span class="no-wrap">決めていない</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-goal.png" width="891" height="371" alt="貯金の目標" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">「11月までに</span> <span class="no-wrap">10万円」と</span> <span class="no-wrap">入れた</span></p>
+            <p class="msg-line"><span class="no-wrap">月</span> <span class="no-wrap">9,000円なら</span> <span class="no-wrap">いける！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち2つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月16日</span> <span class="no-wrap">10:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">3</span> <span class="no-wrap">給料日前に</span> <span class="no-wrap">なくなる</span></p>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">スマホを</span> <span class="no-wrap">乗りかえて</span> <span class="no-wrap">動画は</span> <span class="no-wrap">2つとも</span> <span class="no-wrap">やめた</span></p>
+            <p class="msg-line"><span class="no-wrap">コンビニは</span> <span class="no-wrap">週5回から</span> <span class="no-wrap">3回に</span></p>
+            <p class="msg-line"><span class="no-wrap">毎月</span> <span class="no-wrap">12,000円</span> <span class="no-wrap">浮いた！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月25日</span> <span class="no-wrap">8:00</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-move.png" width="841" height="198" alt="貯金の振替" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">給料日！</span> <span class="no-wrap">使う前に</span> <span class="no-wrap">9,000円を</span> <span class="no-wrap">移した！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち3つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">1月25日</span> <span class="no-wrap">21:00</span></p>
+          <p class="foe"><span class="no-wrap" lang="en">4</span> <span class="no-wrap">年末の</span> <span class="no-wrap">帰省で</span> <span class="no-wrap">消える</span></p>
+          <div class="screen">
+            <img src="img/hp/tyd10-home.png" width="850" height="658" alt="帰省の積立" loading="lazy">
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">12月の</span> <span class="no-wrap">帰省</span> <span class="no-wrap">30,000円を</span> <span class="no-wrap">先に</span> <span class="no-wrap">入れた</span></p>
+            <p class="msg-line"><span class="no-wrap">毎月</span> <span class="no-wrap">2,500円ずつ</span> <span class="no-wrap">よけておく！</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+          <div class="progress" role="img" aria-label="4つのうち4つ 済み">
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done"></span>
+            <span class="is-done is-new"></span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <p class="stamp"><span class="no-wrap">2027年10月</span></p>
+          <div class="screen">
+            <p class="clear-title" lang="en">Quest Clear!</p>
+            <div class="clear-images">
+              <img src="img/hp/tyd10-c3.png" width="895" height="635" alt="冷蔵庫のドット絵" loading="lazy">
+              <img class="clear-before" aria-hidden="true" src="img/hp/tyd8-before.png" width="899" height="637" alt="ドット絵の島" loading="lazy">
+            </div>
+          </div>
+          <div class="msg">
+            <p class="msg-line"><span class="no-wrap">1か月</span> <span class="no-wrap">早く</span> <span class="no-wrap">10万円に</span> <span class="no-wrap">とどいた！</span></p>
+            <p class="msg-line"><span class="no-wrap">冷蔵庫は</span> <span class="no-wrap">まだ</span> <span class="no-wrap">動いている</span></p>
+            <span class="msg-next" aria-hidden="true">▼</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="items">
+      <h2><span class="no-wrap">このツールで</span> <span class="no-wrap">できること</span></h2>
+      <div class="items-grid">
+        <article class="item">
+          <img src="img/hp/tyd8-list.png" width="985" height="550" alt="やりたいことの一覧" loading="lazy">
+          <h3><span class="no-wrap">やりたいことを</span> <span class="no-wrap">いくつでも</span> <span class="no-wrap">書き出す</span></h3>
+          <p><span class="no-wrap">思いつかない日は</span> <span class="no-wrap">問いが</span> <span class="no-wrap">出る</span></p>
+        </article>
+        <article class="item">
+          <img src="img/hp/tyd11-order.png" width="895" height="775" alt="年代と難易度の付いた、始める順の一覧" loading="lazy">
+          <h3><span class="no-wrap">優先順位と</span> <span class="no-wrap">難易度を</span> <span class="no-wrap">つけて</span><br> <span class="no-wrap">いつやるかを</span> <span class="no-wrap">決める</span></h3>
+        </article>
+        <article class="item">
+          <img src="img/hp/tyd9-gap2.png" width="895" height="228" alt="必要な金額と貯まる時期" loading="lazy">
+          <h3><span class="no-wrap">いくら</span> <span class="no-wrap">必要か</span> <span class="no-wrap">わかる</span></h3>
+          <p><span class="no-wrap">いつ</span> <span class="no-wrap">足りるかも</span> <span class="no-wrap">わかる</span></p>
+        </article>
+        <article class="item">
+          <img src="img/hp/tyd11-time.png" width="895" height="462" alt="予定と空き時間の一覧" loading="lazy">
+          <h3><span class="no-wrap">スケジュールも</span> <span class="no-wrap">管理</span></h3>
+          <p><span class="no-wrap">空いている</span> <span class="no-wrap">時間に</span> <span class="no-wrap">予定を</span> <span class="no-wrap">入れる</span></p>
+        </article>
+        <article class="item">
+          <img src="img/hp/tyd10-life.png" width="975" height="447" alt="年代ごとのやりたいことの数" loading="lazy">
+          <h3><span class="no-wrap">人生を</span> <span class="no-wrap">見える化</span></h3>
+          <p><span class="no-wrap">年代ごとに</span> <span class="no-wrap">いくつ</span> <span class="no-wrap">やるか</span></p>
+        </article>
+        <article class="item">
+          <img src="img/hp/tyd10-dots.png" width="961" height="310" alt="うまくいかなかったことが次につながった記録" loading="lazy">
+          <h3 lang="en">Connecting the dots</h3>
+          <p><span class="no-wrap">失敗も成功も経験、</span><wbr><span class="no-wrap">実験結果として残る。</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="board-content">
+        <h2 class="visually-hidden">やりたいこと</h2>
+        <div class="window">
+          <table>
+            <thead>
+              <tr><th scope="col">やりたいこと</th><th scope="col">いま</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><button type="button" aria-controls="trip" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">友達と</span><wbr><span class="no-wrap">旅行に行く</span></button></th><td><span class="no-wrap">「いつか</span><wbr><span class="no-wrap">行こうね」で</span><wbr><span class="no-wrap">1年</span></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="weight" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">5kg痩せたい</span></button></th><td><span class="no-wrap">ズボンの</span><wbr><span class="no-wrap">ボタンが</span><wbr><span class="no-wrap">しまらない</span></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="side" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">副業で稼ぐ</span></button></th><td><span class="no-wrap">「副業 おすすめ」で</span><wbr><span class="no-wrap">検索して</span><wbr><span class="no-wrap">半年</span></td></tr>
+              <tr><th scope="row"><button type="button" aria-controls="save" aria-pressed="false"><span class="board-arrow" aria-hidden="true" hidden>▶</span><span class="no-wrap">10万円貯める</span></button></th><td><span class="no-wrap">給料日前日に</span><wbr><span class="no-wrap">口座残高</span><wbr><span class="no-wrap">800円</span></td></tr>
+              <tr class="is-selected"><th scope="row"><a href="#want"><span class="board-arrow" aria-hidden="true">▶</span><span id="want-preview">？？？</span></a></th><td><span id="want-empty"><span class="no-wrap">まだ</span> <span class="no-wrap">書いていない</span></span><span id="want-started" hidden>きょうから</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="msg" id="movie-message">
+<p class="msg-line"><span class="no-wrap">映画の主人公は</span><wbr><span class="no-wrap">死を間近に</span><wbr><span class="no-wrap">感じてから</span><wbr><span class="no-wrap">動き出す</span></p>
+<p class="msg-line"><span class="no-wrap">僕らは</span><wbr><span class="no-wrap">今から動ける</span></p>
+<p class="msg-line"><span class="no-wrap">やりたいことを</span><wbr><span class="no-wrap">諦めない人生を</span></p>
+          <span class="msg-next" aria-hidden="true">▼</span>
+        </div>
+        <div class="msg" id="want-message">
+          <p class="msg-line"><span class="no-wrap">あなたの</span> <span class="no-wrap">やりたいことは？</span></p>
+          <span class="msg-next" aria-hidden="true">▼</span>
+        </div>
+        <form class="start want-form" action="https://app.the-youngest-day.workers.dev/" method="get">
+          <input class="window" id="want" type="text" maxlength="60" autocomplete="off" enterkeyhint="go" aria-label="やりたいこと" placeholder="ここに 書く">
+          <button class="start-link" type="submit"><span class="start-arrow" aria-hidden="true">▶</span> 書き出す</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="status">
+      <div class="status-content">
+        <h2 lang="en"><span>Status</span></h2>
+        <dl class="window">
+          <div><dt>料金</dt><dd>¥0</dd></div>
+          <div><dt>登録</dt><dd>なし</dd></div>
+          <div><dt>お金の情報</dt><dd>この端末の中だけ</dd></div>
+          <div><dt>動くもの</dt><dd>スマホ・パソコン</dd></div>
+          <div><dt>ことば</dt><dd>日本語・<span lang="en">English</span></dd></div>
+          <div><dt>機種変更</dt><dd>データを書き出して<span class="no-wrap">引き継ぎ</span></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-title" lang="en">The youngest day</div>
+    <a class="home-link" href="index.html" lang="en">Kota Uezu</a>
+  </footer>
+  <script>
+    (() => {
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const stories = Array.from(document.querySelectorAll('.story'));
+      const languageLink = document.querySelector('.language-switch a');
+      const languageTarget = languageLink.getAttribute('href');
+      const [firstBoard, lastBoard] = document.querySelectorAll('.board');
+      const firstMessage = firstBoard.querySelector('.msg');
+      const lastMessage = lastBoard.querySelector('#want-message');
+      const cleared = new Set();
+      const animations = new Map();
+      const pending = new Set();
+      let activeStory;
+      let motion = !reducedMotion.matches && 'IntersectionObserver' in window;
+
+      const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) enterMessage(entry.target);
+        }
+      }) : null;
+
+      function enterMessage(message) {
+        if (!pending.has(message) || message.closest('.story')?.hidden) return;
+        pending.delete(message);
+        observer?.unobserve(message);
+
+        const { clearImages, progress, lettersByLine } = animations.get(message);
+        if (clearImages) markCleared(message.closest('.story'));
+        if (!motion) {
+          animations.delete(message);
+          return;
+        }
+
+        const run = {};
+        animations.get(message).run = run;
+        revealMessage(message, run, lettersByLine, clearImages, progress);
+      }
+
+      async function revealMessage(message, run, lettersByLine, clearImages, progress) {
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        for (const [index, letters] of lettersByLine.entries()) {
+          if (index > 0) await wait(250);
+          if (animations.get(message)?.run !== run) return;
+          if (index === 1) clearImages?.classList.add('is-cleared');
+          for (const [position, letter] of letters.entries()) {
+            if (position > 0) await wait(45);
+            if (animations.get(message)?.run !== run) return;
+            letter.classList.add('is-visible');
+          }
+        }
+        progress?.classList.add('is-complete');
+        animations.delete(message);
+      }
+
+      function observeMessage(message) {
+        const clearImages = message.previousElementSibling?.querySelector('.clear-images');
+        if (!motion && !clearImages) return;
+        if (!animations.has(message)) {
+          const progress = message.closest('.scene')?.querySelector('.progress');
+          const lines = Array.from(message.querySelectorAll('.msg-line'));
+          const lettersByLine = motion ? prepareLetters(message, lines) : [];
+          animations.set(message, { clearImages, progress, lettersByLine });
+        }
+        pending.add(message);
+        observer?.observe(message);
+      }
+
+      function prepareLetters(message, lines) {
+        message.setAttribute('role', 'group');
+        message.setAttribute('aria-label', lines.map((line) => line.textContent).join(' '));
+
+        return lines.map((line) => Array.from(line.childNodes).flatMap((node) => {
+          const letters = Array.from(node.textContent, (character) => {
+            const letter = document.createElement('span');
+            letter.className = 'msg-letter';
+            letter.setAttribute('aria-hidden', 'true');
+            letter.textContent = character;
+            return letter;
+          });
+          if (node.nodeType === Node.TEXT_NODE) node.replaceWith(...letters);
+          else node.replaceChildren(...letters);
+          return letters;
+        }));
+      }
+
+      function suspendMessage(message) {
+        pending.delete(message);
+        observer?.unobserve(message);
+        const animation = animations.get(message);
+        if (!animation?.run) return;
+        animation.run = null;
+        for (const letters of animation.lettersByLine) {
+          for (const letter of letters) letter.classList.remove('is-visible');
+        }
+        animation.clearImages?.classList.remove('is-cleared');
+      }
+
+      function setMessage(message, text, title) {
+        suspendMessage(message);
+        animations.delete(message);
+        const line = message.querySelector('.msg-line');
+        const copy = title.cloneNode(true);
+        copy.firstElementChild.prepend('「');
+        copy.lastElementChild.append('」を');
+        const span = document.createElement('span');
+        span.className = 'no-wrap';
+        span.textContent = 'えらんだ！';
+        line.replaceChildren(...copy.childNodes, ' ', span);
+        if (message.hasAttribute('aria-label')) message.setAttribute('aria-label', text);
+        observeMessage(message);
+      }
+
+      function updateFirstBoard() {
+        for (const button of firstBoard.querySelectorAll('tbody button')) {
+          const selected = button.getAttribute('aria-controls') === activeStory.id;
+          button.setAttribute('aria-pressed', String(selected));
+          button.closest('tr').classList.toggle('is-selected', selected);
+          button.querySelector('.board-arrow').hidden = !selected;
+        }
+      }
+
+      function markCleared(story) {
+        if (cleared.has(story)) return;
+        cleared.add(story);
+        const cell = lastBoard.querySelector(`[aria-controls="${story.id}"]`).closest('tr').cells[1];
+        const label = document.createElement('span');
+        label.lang = 'en';
+        label.textContent = 'Clear!';
+        cell.replaceChildren(label);
+      }
+
+      function openStory(story, updateHash = false, scroll = false) {
+        if (activeStory !== story) {
+          activeStory?.querySelectorAll('.msg').forEach(suspendMessage);
+          activeStory = story;
+          for (const item of stories) item.hidden = item !== story;
+          for (const message of story.querySelectorAll('.msg')) {
+            if (animations.has(message) || !message.hasAttribute('aria-label')) observeMessage(message);
+          }
+        }
+        updateFirstBoard();
+        languageLink.setAttribute('href', languageTarget + (story === stories[0] && !updateHash && !location.hash
+          ? '' : `#${story.id}`));
+
+        const title = story.querySelector('h2');
+        setMessage(firstMessage, `「${title.textContent}」を えらんだ！`, title);
+        if (updateHash) history.replaceState(history.state, '', `#${story.id}`);
+        if (scroll) {
+          story.querySelector('.quest-heading').scrollIntoView({
+            behavior: reducedMotion.matches ? 'instant' : 'smooth',
+          });
+        }
+        if (!observer) enterVisibleMessages();
+      }
+
+      function enterVisibleMessages() {
+        for (const message of pending) {
+          const bounds = message.getBoundingClientRect();
+          if (bounds.bottom > 0 && bounds.top < innerHeight) enterMessage(message);
+        }
+      }
+
+      function storyFromHash() {
+        return stories.find((story) => `#${story.id}` === location.hash) ?? stories[0];
+      }
+
+      for (const board of [firstBoard, lastBoard]) {
+        for (const button of board.querySelectorAll('tbody button')) {
+          const story = document.getElementById(button.getAttribute('aria-controls'));
+          button.addEventListener('click', () => openStory(story, true, board === lastBoard));
+        }
+      }
+
+      const want = document.getElementById('want');
+      const wantPreview = document.getElementById('want-preview');
+      const wantEmpty = document.getElementById('want-empty');
+      const wantStarted = document.getElementById('want-started');
+      let composingWant = false;
+
+      lastBoard.querySelector('a[href="#want"]').addEventListener('click', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        if (location.hash !== '#want') history.pushState(history.state, '', '#want');
+        want.focus({ preventScroll: true });
+        want.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
+      });
+
+      want.addEventListener('input', () => {
+        const hasWant = Boolean(want.value.trim());
+        wantPreview.textContent = hasWant ? want.value : '？？？';
+        wantEmpty.hidden = hasWant;
+        wantStarted.hidden = !hasWant;
+      });
+
+      want.addEventListener('compositionstart', () => { composingWant = true; });
+      want.addEventListener('compositionend', () => { composingWant = false; });
+      want.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && (composingWant || event.isComposing || event.keyCode === 229)) {
+          event.preventDefault();
+        }
+      });
+
+      want.form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (composingWant) return;
+        const value = want.value.trim();
+        const fragment = value ? `#want=${encodeURIComponent(value)}` : '';
+        location.assign(want.form.action + fragment);
+      });
+
+      if (!observer) {
+        window.addEventListener('scroll', enterVisibleMessages, { passive: true });
+        window.addEventListener('resize', enterVisibleMessages);
+      }
+      if (motion) document.documentElement.classList.add('motion');
+      observeMessage(lastBoard.querySelector('#movie-message'));
+      observeMessage(lastMessage);
+      openStory(storyFromHash());
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#want' || location.hash.startsWith('#want=')) return;
+        openStory(storyFromHash());
+      });
+
+      reducedMotion.addEventListener('change', ({ matches }) => {
+        if (!matches) return;
+        motion = false;
+        document.documentElement.classList.remove('motion');
+      });
+    })();
+  </script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!window.fbq)return;
+  if(a.href.indexOf('line.me')>-1)fbq('track','Lead',{content_name:document.title});
+  else if(a.href.indexOf('mailto:')===0||a.href.indexOf('instagram.com')>-1)fbq('track','Contact',{content_name:document.title});
+},true);
+</script>
+</body>
+</html>
