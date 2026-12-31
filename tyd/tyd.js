@@ -76,7 +76,7 @@ $('#fv').innerHTML=`<div class="fv a"><header class="top"><span class="name" lan
 <footer class="foot" lang="en"><span>The youngest day</span>${nav}<button type="button" class="privacy-open" popovertarget="privacy">Privacy</button></footer>`;
 const mb=$('.top button'),menu=$('.top nav');mb.onclick=()=>mb.setAttribute('aria-expanded',menu.classList.toggle('open'));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.top')){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 // 書いた言葉をツールへ渡す
-$$('form.ask').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=$('input',f),w=i.value.trim();if(!w){i.focus();return}location.href=APP+(EN?'#lang=en&want=':'#want=')+encodeURIComponent(w)});
+$$('form.ask').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=$('input',f),w=i.value.trim();location.href=APP+(w?(EN?'#lang=en&want=':'#want=')+encodeURIComponent(w):EN?'#lang=en':'')});
 // 最初の画面の階段
 {const input=$('#w'),demo=$('.demo');let mine=false,ok=false;
  const fv=$('.fv'),cv=$('canvas'),g=cv.getContext('2d'),S=$$('.step:not(.base):not(.top5)'),base=$('.base'),top5=$('.top5'),goal=$('.goal'),gw=$('.goal span'),C={p:'#F8EFDC',i:'#1E160C',b:'#5A3D08',o:'#E09A22',y:'#F2B632'};

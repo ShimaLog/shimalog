@@ -51,8 +51,7 @@ if(location.hostname==='kotauezu.com'){
   },true);
   // ツールへ進んだ回数だけ数える（入力した言葉は送らない）
   document.addEventListener('submit',function(e){
-    var i=e.target.querySelector('input');
-    if(i&&i.value.trim())gtag('event','tool_open',{transport_type:'beacon'});
+    if(e.target.querySelector('input'))gtag('event','tool_open',{transport_type:'beacon'});
   },true);
 }
 </script>
@@ -65,7 +64,7 @@ if(location.hostname==='kotauezu.com'){
     <p><a href="https://app.the-youngest-day.workers.dev/">The youngest day</a></p>
     <p><a href="product-en.html" lang="en" hreflang="en">English</a></p>
   </main>
-  <script src="tyd/tyd.js?v=2"></script>
+  <script src="tyd/tyd.js?v=3"></script>
 <script>
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');
