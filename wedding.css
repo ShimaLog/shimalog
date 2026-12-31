@@ -18,7 +18,7 @@ body { font-feature-settings: normal; letter-spacing: .05em; }
 .fv { --h: min(calc(100svh - 250px), 39vw); padding-right: 6vw; }
 .fv-film { width: 74vw; }
 .fv h1.fv-words { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; font-size: min(28px, calc(var(--h) / 16.6)); }
-.tcy { font-weight: 400; text-combine-upright: all; }
+.tcy { text-orientation: upright; } /* text-combine-upright は Chrome で右に5pxずれる（2026-12-31 Kota「2人の２がずれてる」） */
 .fv-lead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 32px var(--side) 0; animation: fv-in 1.4s 1s both; }
 .fv-lead p { font-size: 16px; }
 .contact-button, .price .text-link, .cta .text-link { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 10px 32px; border: 1px solid currentColor; font: 400 15px/1.4 var(--head); letter-spacing: .06em; white-space: nowrap; text-decoration: none; }
