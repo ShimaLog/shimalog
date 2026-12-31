@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kota Uezu | 映像・写真</title>
-  <meta name="description" content="沖縄の映像・写真。ブランディングムービー、その他の撮影、LP・サイト制作、Wedding。">
+  <title>Kota Uezu | 沖縄の映像・写真 島ログ</title>
+  <meta name="description" content="沖縄の映像と写真。会社やお店のブランディングムービー、LP・サイト制作、前撮り。">
   <link rel="canonical" href="https://kotauezu.com/">
   <meta property="og:url" content="https://kotauezu.com/">
   <meta property="og:image" content="https://kotauezu.com/img/og/hp-index.jpg">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kota Uezu">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="Kota Uezu | 映像・写真">
-  <meta property="og:description" content="沖縄の映像・写真。ブランディングムービー、その他の撮影、LP・サイト制作、Wedding。">
+  <meta property="og:title" content="Kota Uezu | 沖縄の映像・写真 島ログ">
+  <meta property="og:description" content="沖縄の映像と写真。会社やお店のブランディングムービー、LP・サイト制作、前撮り。">
   <meta name="twitter:card" content="summary_large_image">
   <script>
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -379,8 +379,7 @@ if(location.hostname==='kotauezu.com'){
   },true);
   // ツールへ進んだ回数だけ数える（入力した言葉は送らない）
   document.addEventListener('submit',function(e){
-    var i=e.target.querySelector('input');
-    if(i&&i.value.trim())gtag('event','tool_open',{transport_type:'beacon'});
+    if(e.target.querySelector('input'))gtag('event','tool_open',{transport_type:'beacon'});
   },true);
 }
 </script>

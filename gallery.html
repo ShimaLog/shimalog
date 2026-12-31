@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gallery | Kota Uezu</title>
+  <title>沖縄の写真 | Kota Uezu</title>
   <meta name="description" content="沖縄で撮った写真。">
   <link rel="canonical" href="https://kotauezu.com/gallery">
   <meta property="og:url" content="https://kotauezu.com/gallery">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kota Uezu">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="Gallery | Kota Uezu">
+  <meta property="og:title" content="沖縄の写真 | Kota Uezu">
   <meta property="og:description" content="沖縄で撮った写真。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&amp;family=Zen+Old+Mincho:wght@400;500&amp;display=swap">
@@ -197,8 +197,7 @@ if(location.hostname==='kotauezu.com'){
   },true);
   // ツールへ進んだ回数だけ数える（入力した言葉は送らない）
   document.addEventListener('submit',function(e){
-    var i=e.target.querySelector('input');
-    if(i&&i.value.trim())gtag('event','tool_open',{transport_type:'beacon'});
+    if(e.target.querySelector('input'))gtag('event','tool_open',{transport_type:'beacon'});
   },true);
 }
 </script>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wedding | 島ログ</title>
-  <meta name="description" content="沖縄本島で、前撮りの写真と映像を撮っています。">
+  <title>沖縄の前撮り 写真と映像 | 島ログ</title>
+  <meta name="description" content="沖縄本島の前撮り。4時間、ロケーション2か所で写真70カットと2分の映像、128,000円。写真だけ、映像だけもOK。">
   <link rel="canonical" href="https://kotauezu.com/wedding">
   <meta property="og:url" content="https://kotauezu.com/wedding">
   <meta property="og:image" content="https://kotauezu.com/img/og/og-wedding.jpg">
@@ -1138,8 +1138,7 @@ if(location.hostname==='kotauezu.com'){
   },true);
   // ツールへ進んだ回数だけ数える（入力した言葉は送らない）
   document.addEventListener('submit',function(e){
-    var i=e.target.querySelector('input');
-    if(i&&i.value.trim())gtag('event','tool_open',{transport_type:'beacon'});
+    if(e.target.querySelector('input'))gtag('event','tool_open',{transport_type:'beacon'});
   },true);
 }
 </script>
