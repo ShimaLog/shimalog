@@ -52,7 +52,7 @@ const t=EN?{
  film:[['映画の主人公は','死を間近に感じてから動き出す'],['僕らは','今から動ける'],['やりたいことを','諦めない人生を']],
  stat:[['料金','¥0'],['登録','なし'],['だいじな情報','この端末の中だけ'],['動くもの','スマホ・パソコン'],['ことば','日本語・English'],['機種変更','データを書き出して 引き継ぎ']]
 };
-const ST=t.st,SIZE={"use1":[1170,1308],"use2":[1074,882],"use3":[1074,1212],"use4":[1074,1263],"f-ideas":[1074,636],"f-inside":[1074,633],"f-order":[1074,1479],"s-money":[1074,396],"tyd11-time":[895,462],"f-life":[1098,990],"s-fund":[1037,106],"tyd8-after":[899,637],"en/use1":[1170,1308],"en/use2":[1074,1029],"en/use3":[1074,1296],"en/use4":[1074,1227],"en/f-ideas":[1074,759],"en/f-inside":[1074,622],"en/f-order":[1074,1671],"en/s-money":[1074,366],"en/tyd11-time":[1032,549],"en/f-life":[1098,990],"en/s-fund":[1037,86],"en/tyd8-after":[1056,750]};
+const ST=t.st,SIZE={"use1":[1170,1308],"use2":[1074,882],"use3":[1074,1212],"use4":[1074,1263],"f-ideas":[1074,636],"f-inside":[1074,633],"f-order":[1074,1479],"s-money":[1074,396],"tyd11-time":[895,462],"f-life":[1098,990],"s-fund":[1037,106],"tyd8-after":[899,637],"tyd8-before":[899,637],"en/use1":[1170,1308],"en/use2":[1074,1029],"en/use3":[1074,1296],"en/use4":[1074,1227],"en/f-ideas":[1074,759],"en/f-inside":[1074,622],"en/f-order":[1074,1671],"en/s-money":[1074,366],"en/tyd11-time":[1032,549],"en/f-life":[1098,990],"en/s-fund":[1037,86],"en/tyd8-after":[1056,750],"en/tyd8-before":[1056,750]};
 const nb=s=>EN?s:s.split(' ').map(x=>`<span class="nb">${x}</span>`).join(''),im=(n,a)=>{const p=(EN?'en/':'')+n,[w,h]=SIZE[p];return `<img src="tyd/img/${p}.${n=='tyd8-after'?'webp':'png'}" width="${w}" height="${h}" loading="lazy" alt="${a}">`};
 const tap=([x,y,w,h])=>`<span class="tap" aria-hidden="true" style="inset:${y}% ${100-x-w}% ${100-y-h}% ${x}%;--i:${y-1.6}% ${100-x-w-1.6}% ${100-y-h-1.6}% ${x-1.6}%"></span>`;
 const nav='<a href="index.html">Kota Uezu</a><a href="gallery.html">Gallery</a><a href="service.html">Service</a><a href="index.html#contact">Contact</a>';
@@ -67,7 +67,7 @@ $('#fv').innerHTML=`<div class="fv a"><header class="top"><span class="name" lan
 <div class="beat b2 flip"><div><time>${t.b2[0]}</time><h3>${nb(t.b2[1])}</h3></div><p class="big">${t.b2[2]}</p></div>
 <div class="beat b3"><div><time>${t.b3[0]}</time><h3>${nb(t.b3[1])}</h3><p class="say">${nb(t.b3[2])}</p></div><div class="pic">${im('s-fund',t.b3[3])}</div></div>
 <div class="beat b4 flip"><div><time>${t.b4[0]}</time><h3>${nb(t.b4[1])}</h3><p class="say">${nb(t.b4[2])}</p></div>${mini(t.m1)}</div>
-<div class="beat b5"><div><time>${t.b5[0]}</time><h3><span lang="en">Clear!</span></h3><p class="say">${t.b5[1]}</p></div><div class="pic y">${im('tyd8-after',t.b5[2])}</div></div></section>
+<div class="beat b5"><div><time>${t.b5[0]}</time><h3><span lang="en">Clear!</span></h3><p class="say">${t.b5[1]}</p></div><div class="pic y card">${im('tyd8-after',t.b5[2])}${im('tyd8-before','').replace('<img','<img class="before"')}<span class="print" aria-hidden="true" style="background-image:url(tyd/img/${EN?'en/':''}tyd8-after.webp)"></span></div></div></section>
 <section class="sec can"><h2>${nb(t.can)}</h2><ul>${t.f.map(([h,a],i)=>`<li class="${FI[i][2]||''}"><h3>${nb(h)}</h3><div class="pic ${FI[i][1]}">${im(FI[i][0],a)}</div></li>`).join('')}<li class="w"><h3>${nb(t.lock)}</h3>${mini(t.m2).replace('"mini"','"mini sea"')}</li></ul></section>
 <section class="sec dots"><h2 lang="en">Connecting the dots</h2><p>${nb(t.dots)}</p><div class="sky"><canvas aria-hidden="true"></canvas><ol>${t.dot.map(([d,h,s])=>`<li><i aria-hidden="true"></i><div><time>${d}</time><h3>${nb(h)}</h3><p>${nb(s)}</p></div></li>`).join('')}</ol></div></section>
 <section class="film"><canvas aria-hidden="true"></canvas><div class="lines">${t.film.map(l=>`<p><span class="visually">${l.join('')}</span><span aria-hidden="true">${(EN?l[0].split(' '):l).map(w=>`<span class="nb">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(EN?' ':'')}</span></p>`).join('')}</div></section>
@@ -116,6 +116,10 @@ $$('form.ask').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=$('input',f)
 }
 const T=[...document.querySelectorAll('.tabs button')],L=[...document.querySelectorAll('.how li')];let n=0,seen=0,held=0;const go=i=>{n=i;T.forEach((b,k)=>b.setAttribute('aria-pressed',k==i));L.forEach((e,k)=>e.classList.toggle('on',k==i))};go(0);T.forEach((b,i)=>b.onclick=()=>{held=1;go(i)});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.4}).observe(document.querySelector('.stage'));setInterval(()=>{if(seen&&!held)go((n+1)%4)},3200)}
+// 旅行の話。見えた所から1つずつ動く（最後は写真が札にはまる）
+if(!still&&'IntersectionObserver'in window){const big=$('.b2 .big'),n=[...big.childNodes].find(e=>e.nodeType==3&&/\d/.test(e.data)),full=n.data,max=+full.replace(/\D/g,''),put=v=>n.data=full.replace(/[\d,]+/,v.toLocaleString('en-US'));put(0);
+ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target.closest('.beat');b.classList.replace('wait','play');if(b.matches('.b2'))for(let k=1;k<=24;k++){put(k==24?max:Math.round(max*k/24/10)*10);await wait(45)}}),{threshold:.6});
+ $$('.beat').forEach(b=>{b.classList.add('wait');io.observe(b.lastElementChild)})}
 // 点が1つずつ光り、あとで線がつながる
 (()=>{const sky=$('.sky'),cv=$('canvas',sky),g=cv.getContext('2d'),I=$$('li',sky),N=3;let P,W,H,pt=[],bg=[],show=0,line=0,boom=0;
 const star=(x,y,r,c)=>{g.fillStyle=c;g.fillRect(x-1,y-1,3,3);if(r){g.fillRect(x-r,y,r*2+1,1);g.fillRect(x,y-r,1,r*2+1);g.fillRect(x-2,y-2,5,5)}};
