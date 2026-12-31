@@ -73,7 +73,7 @@ $('#fv').innerHTML=`<div class="fv a"><header class="top"><span class="name" lan
 <section class="film"><canvas aria-hidden="true"></canvas><div class="lines">${t.film.map(l=>`<p><span class="visually">${l.join('')}</span><span aria-hidden="true">${(EN?l[0].split(' '):l).map(w=>`<span class="nb">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(EN?' ':'')}</span></p>`).join('')}</div></section>
 <section class="again"><h2>${nb(t.h1[0])}<br>${nb(t.h1[1])}</h2>${ask('w2')}</section>
 <section class="sec stat"><h2 lang="en">Status</h2><dl>${t.stat.map(([a,b])=>`<div><dt>${a}</dt><dd>${nb(b)}</dd></div>`).join('')}</dl></section>
-<footer class="foot" lang="en"><span>The youngest day</span>${nav}</footer>`;
+<footer class="foot" lang="en"><span>The youngest day</span>${nav}<button type="button" class="privacy-open" popovertarget="privacy">Privacy</button></footer>`;
 const mb=$('.top button'),menu=$('.top nav');mb.onclick=()=>mb.setAttribute('aria-expanded',menu.classList.toggle('open'));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.top')){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 // 書いた言葉をツールへ渡す
 $$('form.ask').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=$('input',f),w=i.value.trim();if(!w){i.focus();return}location.href=APP+(EN?'#lang=en&want=':'#want=')+encodeURIComponent(w)});

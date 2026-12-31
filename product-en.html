@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Press+Start+2P&amp;display=swap">
-  <link rel="stylesheet" href="tyd/tyd.css?v=1">
+  <link rel="stylesheet" href="tyd/tyd.css?v=2">
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -37,6 +37,25 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></noscript>
+<script>
+if(location.hostname==='kotauezu.com'){
+  (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-79GNCHT67N';document.head.appendChild(s);})();
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','G-79GNCHT67N',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.href,m=h.indexOf('line.me')>-1?'line':h.indexOf('mailto:')===0?'mail':h.indexOf('instagram.com')>-1?'instagram':'';
+    if(m)gtag('event','contact_click',{method:m,transport_type:'beacon'});
+  },true);
+  // ツールへ進んだ回数だけ数える（入力した言葉は送らない）
+  document.addEventListener('submit',function(e){
+    var i=e.target.querySelector('input');
+    if(i&&i.value.trim())gtag('event','tool_open',{transport_type:'beacon'});
+  },true);
+}
+</script>
 </head>
 <body>
   <main id="fv">
@@ -46,7 +65,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
     <p><a href="https://app.the-youngest-day.workers.dev/#lang=en">The youngest day</a></p>
     <p><a href="product.html" lang="ja" hreflang="ja">日本語</a></p>
   </main>
-  <script src="tyd/tyd.js?v=1"></script>
+  <script src="tyd/tyd.js?v=2"></script>
 <script>
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');
@@ -55,5 +74,6 @@ document.addEventListener('click',function(e){
   else if(a.href.indexOf('mailto:')===0||a.href.indexOf('instagram.com')>-1)fbq('track','Contact',{content_name:document.title});
 },true);
 </script>
+<div id="privacy" class="privacy-pop" popover role="dialog" aria-label="Privacy"><p>This site uses <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> and the <a href="https://www.facebook.com/privacy/policy/">Meta Pixel</a>, which collect data with cookies and similar technologies, to see how the site is used and how ads perform.</p><button type="button" popovertarget="privacy" popovertargetaction="hide" aria-label="Close">×</button></div>
 </body>
 </html>

@@ -183,3 +183,12 @@ img{display:block;max-width:100%;height:auto}
 /* 最後の画面。アプリのアイコンと同じ絵（24×24マス。--c が1マス） */
 .again{--c:clamp(14px,1.8vw,30px);padding-bottom:calc(var(--c)*20 + clamp(28px,4vw,56px));background:#2E5663}
 .again::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--c)*20);background:url(img/sun.svg) 50% calc(var(--c)*2)/calc(var(--c)*10) calc(var(--c)*16) no-repeat,linear-gradient(#6F9791 calc(var(--c)*0) calc(var(--c)*3),#C9AE68 calc(var(--c)*3) calc(var(--c)*6),#E79A36 calc(var(--c)*6) calc(var(--c)*8),#DD6424 calc(var(--c)*8) calc(var(--c)*10),#17323D calc(var(--c)*10) calc(var(--c)*20))}
+/* Privacy の小さな窓（2026-12-31） */
+.privacy-open { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: .04em; cursor: pointer; }
+.privacy-open:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@supports selector(:popover-open) {
+  .privacy-pop { position: fixed; inset: auto var(--side, 5vw) 24px auto; box-sizing: border-box; width: min(360px, calc(100vw - 2 * var(--side, 5vw))); margin: 0; padding: 18px 48px 18px 20px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+}
+.privacy-pop p { margin: 0; font-size: 14px; line-height: 1.8; }
+.privacy-pop a { display: inline; min-height: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; white-space: nowrap; }
+.privacy-pop button { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 22px/1 var(--display, sans-serif); cursor: pointer; }

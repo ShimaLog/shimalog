@@ -187,3 +187,14 @@ body, body * { font-weight: 500 !important; }
   .flow-steps li.fade:nth-child(4) { transition-delay: .54s; }
   .flow-steps li.fade:nth-child(5) { transition-delay: .72s; }
 }
+
+/* いちばん下の Privacy と、押すと出る小さな窓（2026-12-31） */
+.site-privacy { padding: 0 var(--side) 40px; text-align: right; font-family: var(--display); font-size: 15px; }
+.privacy-open { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: .04em; cursor: pointer; }
+.privacy-open:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@supports selector(:popover-open) {
+  .privacy-pop { position: fixed; inset: auto var(--side, 5vw) 24px auto; box-sizing: border-box; width: min(360px, calc(100vw - 2 * var(--side, 5vw))); margin: 0; padding: 18px 48px 18px 20px; border: 1px solid var(--line); background: var(--bg, #fff); color: var(--ink); }
+}
+.privacy-pop p { margin: 0; font-size: 14px; line-height: 1.8; }
+.privacy-pop a { display: inline; min-height: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; white-space: nowrap; }
+.privacy-pop button { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 22px/1 var(--display, sans-serif); cursor: pointer; }

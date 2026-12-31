@@ -183,6 +183,25 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></noscript>
+<script>
+if(location.hostname==='kotauezu.com'){
+  (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-79GNCHT67N';document.head.appendChild(s);})();
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','G-79GNCHT67N',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.href,m=h.indexOf('line.me')>-1?'line':h.indexOf('mailto:')===0?'mail':h.indexOf('instagram.com')>-1?'instagram':'';
+    if(m)gtag('event','contact_click',{method:m,transport_type:'beacon'});
+  },true);
+  // ツールへ進んだ回数だけ数える（入力した言葉は送らない）
+  document.addEventListener('submit',function(e){
+    var i=e.target.querySelector('input');
+    if(i&&i.value.trim())gtag('event','tool_open',{transport_type:'beacon'});
+  },true);
+}
+</script>
 </head>
 <body>
   <header class="site-header">
@@ -312,6 +331,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       </div>
     </div>
   </main>
+  <footer class="site-privacy"><button type="button" class="privacy-open" popovertarget="privacy" lang="en">Privacy</button></footer>
   <dialog class="photo-dialog" aria-label="写真の拡大">
     <img alt="">
     <div class="photo-dialog-controls">
@@ -374,5 +394,6 @@ document.addEventListener('click',function(e){
   else if(a.href.indexOf('mailto:')===0||a.href.indexOf('instagram.com')>-1)fbq('track','Contact',{content_name:document.title});
 },true);
 </script>
+<div id="privacy" class="privacy-pop" popover role="dialog" aria-label="Privacy"><p>このサイトは、閲覧状況と広告の効果を知るために、<a href="https://policies.google.com/technologies/partner-sites">Google アナリティクス</a>と<a href="https://www.facebook.com/privacy/policy/">Meta ピクセル</a>を使い、Cookie などで情報を集めています。</p><button type="button" popovertarget="privacy" popovertargetaction="hide" aria-label="閉じる">×</button></div>
 </body>
 </html>
