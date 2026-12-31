@@ -1,0 +1,146 @@
+/* Kota Uezu の HP 共通（2026-12-31「Bがいい！」）。書体・上の帯・最初の画面。各ページの <style> のあとに読む */
+html:root {
+  --ink: #1b2423; --line: #d3d9d6;
+  --display: "EB Garamond", serif; --head: "Zen Old Mincho", serif; --body: "Zen Old Mincho", serif; --num: "Zen Old Mincho", serif;
+  --side: 4vw;
+}
+body { font-size: 15px; line-height: 2; letter-spacing: .05em; -webkit-font-smoothing: antialiased; }
+:is(h1, h2, h3, p, a, span, dt, dd, li) { font-weight: 400 !important; }
+a { text-decoration-color: var(--line); text-underline-offset: 6px; }
+a:hover { text-decoration-color: currentColor; }
+
+/* 上の帯 */
+.site-header { box-sizing: border-box; flex-direction: row; align-items: center; height: 88px; padding: 0 var(--side); font-family: var(--display); }
+.site-header a { white-space: nowrap; letter-spacing: .04em; text-decoration: none; }
+.site-header a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.site-name { font: 400 20px/1.2 var(--display); }
+.site-nav { flex-wrap: nowrap; gap: 36px; font-size: 15px; }
+
+/* 最初の画面: 映像と縦書き */
+.fv { --h: min(calc(100svh - 160px), 42vw); display: flex; justify-content: space-between; height: var(--h); padding: 0 8vw 0 var(--side); }
+.fv h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fv-film { position: relative; width: 68vw; overflow: hidden; animation: fv-open 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+.fv-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fv-film button { position: absolute; right: 8px; bottom: 8px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.fv-film button::before { content: ""; position: absolute; inset: 16px 17px; border: solid currentColor; border-width: 0 1.5px; filter: drop-shadow(0 0 2px rgb(0 0 0 / .5)); }
+.fv-film button.off::before { border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.fv-film button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.fv-words { writing-mode: vertical-rl; white-space: nowrap; font: 400 min(28px, calc(var(--h) / 19.6))/2.3 var(--head); letter-spacing: .2em; word-break: normal; animation: fv-in 1.4s .7s both; }
+.fv-words span { display: block; }
+.fv-words span + span { padding-block-start: 0; padding-inline-start: 2.4em; }
+@keyframes fv-open { from { clip-path: inset(6% 5%); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes fv-in { from { opacity: 0; } }
+
+/* Service: 案内と料金 */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 6vw; margin-top: 168px; padding-inline: var(--side); }
+.about .brand { margin: 0; font-size: 22px; letter-spacing: .12em; }
+.about .message { margin-top: 40px; max-width: 24em; font-size: 15px; line-height: 2.1; }
+.about .service-rates { width: 100%; max-width: none; margin: 0; }
+.about .service-rates > a, .about .service-rates > a:last-of-type { min-height: 60px; border: 0; font-size: 17px; letter-spacing: .06em; }
+.rate, .num { font-size: 17px; letter-spacing: .02em; }
+.about .services-contact { margin-top: 40px; text-align: right; }
+.contact-button { min-height: 48px; padding: 10px 36px; border-color: var(--ink); font: 400 17px/1.4 var(--display); letter-spacing: .06em; }
+
+/* Service: 下の各項目 */
+.service-section h2 { font-size: 25px; letter-spacing: .12em; }
+.work-label { font-size: 13px; }
+.work-heading h3 { font-size: 21px; letter-spacing: .03em; }
+.credits { font-size: 13px; }
+.film-toggle { font-size: 13px; }
+.wedding-intro h2, .contact h2 { font-size: 32px; letter-spacing: .03em; }
+.contact dt { font-size: 17px; }
+.contact a { font: 400 18px/1.5 var(--display); letter-spacing: .03em; }
+.flow-steps { border-color: var(--line); font-size: 17px; }
+.flow-steps li + li { border-color: var(--line); }
+.flow-number { font: 400 30px/1 var(--display); }
+.flow-text { font-size: 14px; line-height: 1.9; }
+
+@media (max-width: 1239px) { .flow-steps li { border-color: var(--line); } .flow-number { font-size: 22px; line-height: 28px; } }
+@media (max-width: 760px) {
+  html:root { --side: 6vw; }
+  .site-header { height: 72px; }
+  .site-header a { letter-spacing: .01em; }
+  .site-name { font-size: 18px; }
+  .site-nav { gap: 13px; font-size: 13px; }
+  .fv { --h: min(calc(100svh - 112px), 620px); padding: 0 5vw 0 0; }
+  .fv-film { width: 66vw; }
+  .fv-words { font-size: min(21px, calc(var(--h) / 19.6)); line-height: 2; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: 104px; }
+  .about .brand { font-size: 20px; }
+  .about .message { margin-top: 28px; }
+  .about .service-rates > a, .about .service-rates > a:last-of-type { min-height: 54px; font-size: 15px; }
+  .rate, .num { font-size: 15px; }
+  .service-section h2, #movie h2, #shooting h2, #site h2, #flow h2 { font-size: 21px; }
+  .wedding-intro h2, .contact h2 { font-size: 27px; }
+}
+@media (max-width: 340px) { .site-nav { gap: 9px; } .site-name { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .fv-film, .fv-words { animation: none; } }
+
+/* 左端をどの段もそろえる */
+html:root { --inset: var(--side); }
+p { text-wrap: pretty; }
+
+/* トップ: 名前は左上に小さく、右に縦書き */
+.hero::after { inset: 0 0 auto; height: 140px; background: linear-gradient(to bottom, rgb(0 0 0 / .26), transparent); }
+.hero-nav { top: 22px; right: var(--side); gap: 36px; }
+.hero-nav a { font: 400 15px/1.2 var(--display); letter-spacing: .04em; text-decoration: none; }
+.hero-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.hero .signature { position: static; }
+.hero .signature h1 { position: absolute; z-index: 1; top: 22px; left: var(--side); font: 400 20px/44px var(--display); letter-spacing: .04em; }
+.hero .signature p { position: absolute; z-index: 1; top: 88px; right: 8vw; margin: 0; writing-mode: vertical-rl; font: 400 28px/1 var(--head); letter-spacing: .3em; }
+.gallery-link { padding: 12px 44px; font: 400 19px/1.4 var(--display); letter-spacing: .06em; }
+.info-section { padding-inline: var(--side); font-size: 15px; line-height: 2; }
+.info-section h2 { font-size: 30px; letter-spacing: .03em; }
+.info-section .service-name { font-size: 22px; letter-spacing: .12em; }
+.service-list { gap: 12px; font-size: 17px; letter-spacing: .06em; }
+.info-section .more-link { padding: 9px 30px; font-size: 15px; }
+.info-section .product-name { font-size: 24px; letter-spacing: .02em; }
+.product-kind { font-size: 17px; }
+.info-section .profile-name { font-size: 20px; }
+.contact-links { font-size: 18px; }
+.contact-links dt { font-size: 17px; }
+
+/* Gallery: 1枚目を画面いっぱいに */
+html:has(.photo-dialog) { --ink: #edeae4; --line: #5b5853; }
+.intro:has(+ .gallery) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.intro + .gallery { width: 100%; max-width: none; margin-top: 0; }
+.intro + .gallery .gallery-row:first-child .photo { width: 100%; animation: fv-open 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+.intro + .gallery .gallery-row:first-child img { height: calc(100svh - 88px); object-fit: cover; }
+
+@media (max-width: 760px) {
+  .hero-nav { top: 14px; gap: 13px; }
+  .hero-nav a { font-size: 13px; letter-spacing: .01em; }
+  .hero .signature h1 { top: 14px; font-size: 18px; letter-spacing: .01em; }
+  .hero .signature p { top: 76px; right: 6vw; font-size: 21px; }
+  .info-section h2 { font-size: 27px; }
+  .intro + .gallery .gallery-row:first-child img { height: calc(100svh - 72px - 40px); }
+}
+@media (max-width: 340px) { .hero-nav { gap: 9px; } .hero .signature h1 { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .intro + .gallery .gallery-row:first-child .photo { animation: none; } }
+
+/* トップの肩書きは英語・横書きで左下（2026-12-31「映像、写真英語にできる？」） */
+.hero .signature p { top: auto; right: auto; bottom: 40px; left: var(--side); writing-mode: horizontal-tb; font: 400 26px/1.2 var(--display); letter-spacing: .04em; }
+.hero::before { content: ""; position: absolute; z-index: 0; inset: auto 0 0; height: 140px; background: linear-gradient(to top, rgb(0 0 0 / .24), transparent); pointer-events: none; }
+@media (max-width: 760px) { .hero .signature p { bottom: 28px; font-size: 21px; } }
+
+/* 一文を差し替え（2行目が15字）。下げた分も映像の高さに収める */
+.fv-words { font-size: min(28px, calc(var(--h) / 21.5)); }
+@media (max-width: 760px) { .fv-words { font-size: min(21px, calc(var(--h) / 21.5)); } }
+@media (min-width: 761px) and (max-width: 1000px) { .about { grid-template-columns: minmax(15em, 1fr) minmax(0, 420px); } }
+
+/* ふわっと出す（hp.js が付ける。動かせない環境では最初から見える） */
+.fade { opacity: 0; translate: 0 28px; transition: opacity 1.4s ease-out, translate 1.6s cubic-bezier(.2, .7, .2, 1); }
+.fade.shown { opacity: 1; translate: 0 0; }
+.site-work-sp.fade { transition-delay: .25s; }
+@media print { .fade { opacity: 1; translate: none; } }
+
+/* Wedding の詳しいページへ */
+.wedding-intro .contact-button { margin-top: 28px; font-family: var(--head); font-size: 15px; }
+.wedding-photos > a { display: block; min-height: 0; }
+.wedding-photos > a img { width: 100%; margin: 0; }
+.wedding-link .contact-button { font-family: var(--head); font-size: 15px; }
+.contact-button:hover { text-decoration: none; }
+
+/* 横向きのスマホなど、画面が低い時も映像と文字を小さくしすぎない */
+.fv { --h: max(270px, min(calc(100svh - 160px), 42vw)); }
+@media (max-width: 760px) { .fv { --h: max(270px, min(calc(100svh - 112px), 620px)); } }

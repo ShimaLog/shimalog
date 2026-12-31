@@ -16,7 +16,7 @@
   <meta property="og:title" content="Service | Kota Uezu">
   <meta property="og:description" content="会社やお店のブランディングムービー、撮影、LP・サイト制作、Wedding。島ログのサービスと料金。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Shippori+Mincho:wght@500&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&amp;family=Zen+Old+Mincho:wght@400&amp;display=swap">
   <style>
     :root {
       --bg: #FFFFFF;
@@ -314,6 +314,7 @@
       #flow h2 { font-size: 22px; }
     }
   </style>
+  <link rel="stylesheet" href="hp.css">
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -341,14 +342,20 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
   </header>
 
   <main>
-    <div class="intro inset">
+    <section class="fv">
       <h1 lang="en">Service</h1>
-      <p class="brand">島ログ</p>
-      <p>島のいいものを未来へ届ける</p>
-      <p class="message">映像は、一度つくって公開すれば休みなく働き続ける営業マン。<br>ホームページやInstagram、求人票で、会社やお店を何度でも紹介してくれます。</p>
-    </div>
-
-    <nav class="service-rates inset" aria-label="サービスと料金">
+      <div class="fv-film">
+        <video muted loop playsinline preload="auto" poster="img/hp/fv-service.jpg" aria-label="お祭りの映像"><source src="img/hp/fv-service.mp4" type="video/mp4"></video>
+        <button type="button" aria-label="映像を止める"></button>
+      </div>
+      <p class="fv-words"><span>映像は一度作れば</span><span>何度でも会社を紹介してくれます</span></p>
+    </section>
+    <div class="about">
+      <div>
+        <p class="brand">島ログ</p>
+        <p>島のいいものを未来へ届ける</p>
+      </div>
+    <nav class="service-rates" aria-label="サービスと料金">
       <a href="#movie"><span>ブランディングムービー</span><span class="rate"><span class="num"><span class="yen">￥</span>200,000〜</span></span></a>
       <a href="#shooting"><span>その他の撮影</span><span class="rate"><span class="num"><span class="yen">￥</span>50,000〜</span></span></a>
       <a href="#site"><span>LP・サイト制作</span><span class="rate"><span class="num"><span class="yen">￥</span>80,000〜</span></span></a>
@@ -357,6 +364,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
         <a class="contact-button" href="#contact" lang="en">Contact</a>
       </div>
     </nav>
+    </div>
 
     <section id="movie" class="service-section" aria-labelledby="movie-title">
       <div class="inset">
@@ -435,6 +443,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
       <div class="wedding-intro inset">
         <h2 id="wedding-title" lang="en">Wedding</h2>
         <p>沖縄での前撮り。写真だけ、映像だけもOK</p>
+        <a class="contact-button" href="wedding.html">料金と当日の流れ</a>
       </div>
       <video class="wedding-video" controls playsinline preload="none" poster="img/hp/wedding-poster.jpg" aria-labelledby="wedding-title">
         <source src="img/wedding/portfolio-0830.mp4" type="video/mp4">
@@ -443,11 +452,11 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
         <p class="credits">企画・構成・撮影・編集</p>
       </div>
       <div class="wedding-photos">
-        <img class="cape-photo" src="img/hp/wedding-05.jpg" alt="岬の先に立つお二人" width="1920" height="1279" loading="lazy">
-        <img class="shore-photo" src="img/hp/wedding-08.jpg" alt="波打ち際を歩くお二人" width="1920" height="1280" loading="lazy">
+        <a class="cape-photo" href="wedding.html" aria-label="Wedding のページへ"><img src="img/hp/wedding-05.jpg" alt="岬の先に立つお二人" width="1920" height="1279" loading="lazy"></a>
+        <a class="shore-photo" href="wedding.html" aria-label="Wedding のページへ"><img src="img/hp/wedding-08.jpg" alt="波打ち際を歩くお二人" width="1920" height="1280" loading="lazy"></a>
       </div>
       <div class="wedding-link inset">
-        <a href="wedding.html">料金と当日の流れ</a>
+        <a class="contact-button" href="wedding.html">料金と当日の流れ</a>
       </div>
     </section>
 
@@ -498,6 +507,7 @@ src="https://www.facebook.com/tr?id=1099764432582874&ev=PageView&noscript=1"/></
     updateFilmPlayback();
     reducedMotion.addEventListener('change', updateFilmPlayback);
   </script>
+  <script src="hp.js"></script>
 <script>
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');
