@@ -59,3 +59,25 @@ summary { font-size: 17px; }
 .fv-film video { transform: scale(1.012); } /* 元の映像の上端にある細い黒線を隠す */
 .fv { --h: max(270px, min(calc(100svh - 250px), 39vw)); }
 @media (max-width: 760px) { .fv { --h: max(270px, min(calc(100svh - 224px), 480px)); } }
+
+/* 読みやすさ（2026-12-31）。薄いグレーを濃く、小さい字を大きく */
+html:root { --ink-dim: #333d3b; --ink-faint: #56605d; --dune: #4c5654; --t-label: 16px; }
+.brand { font-size: 22px; }
+.site-nav, .site-nav a { font-size: 18px; }
+.section-title, .price-amount, .fv h1.fv-words, .fv h1.fv-words * { font-weight: 400 !important; }
+.fv-lead p { font-size: 18px; }
+.contact-button, .price .text-link, .cta .text-link { font-size: 17px; }
+.before-steps h3, .after-list dt, .price-row, summary { font-size: 18px; }
+@media (max-width: 760px) {
+  .brand { font-size: 19px; }
+  .site-nav, .site-nav a { font-size: 15.5px; }
+  .fv-lead p { font-size: 15.5px; }
+  .contact-button, .price .text-link, .cta .text-link { font-size: 16px; }
+  .before-steps h3, .after-list dt, .price-row, summary { font-size: 17px; }
+  .fv h1.fv-words, .fv h1.fv-words * { font-weight: 500 !important; }
+}
+@media (max-width: 340px) { .brand { font-size: 17px; } .site-nav, .site-nav a { font-size: 14px; } .fv-lead p { font-size: 14.5px; } }
+.before-steps p, .price-note, .price-trust, .price-trust *, .timeline-note, .footer-inner { font-size: 16px; }
+.credit { font-size: 15px; color: rgb(255 255 255 / .82); }
+.before-steps li::before, .time, main h2, main h2 * { font-weight: 400 !important; }
+@media (max-width: 760px) { .before-steps p { max-width: none; text-wrap: wrap; } }

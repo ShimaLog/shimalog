@@ -144,3 +144,46 @@ html:has(.photo-dialog) { --ink: #edeae4; --line: #5b5853; }
 /* 横向きのスマホなど、画面が低い時も映像と文字を小さくしすぎない */
 .fv { --h: max(270px, min(calc(100svh - 160px), 42vw)); }
 @media (max-width: 760px) { .fv { --h: max(270px, min(calc(100svh - 112px), 620px)); } }
+
+/* 読みやすさ（2026-12-31「洗練された今の雰囲気保ちつつ文字の視認性あげてこう」）
+   余白と書体はそのまま。線を1段太く、小さい字を大きく。大きい見出しは細いまま */
+body { font-size: 17px; -webkit-font-smoothing: auto; }
+body, body * { font-weight: 500 !important; }
+.fv-words, .fv-words *, .service-section h2, .contact h2, .wedding-intro h2, .info-section h2, .flow-number, .hero .signature p { font-weight: 400 !important; }
+.site-name, .hero .signature h1 { font-size: 22px; }
+.site-nav, .site-nav a, .hero-nav a { font-size: 18px; }
+.hero-nav { gap: 34px; }
+.site-nav { gap: 34px; }
+.hero::after { background: linear-gradient(to bottom, rgb(0 0 0 / .4), transparent); }
+.hero::before { background: linear-gradient(to top, rgb(0 0 0 / .36), transparent); }
+.about .message, .info-section, .flow-text { font-size: 17px; }
+.about .service-rates > a, .about .service-rates > a:last-of-type, .rate, .num, .service-list, .product-kind, .flow-steps { font-size: 18px; }
+.work-label, .credits, .film-toggle { font-size: 15px; }
+.caption, .case { font-size: 16px; }
+.info-section .product-status { font-size: 15px; }
+.contact-button { font-size: 19px; }
+.wedding-intro .contact-button, .wedding-link .contact-button, .info-section .more-link { font-size: 17px; }
+.contact dt, .contact-links dt { font-size: 19px; }
+.contact a, .contact-links { font-size: 20px; }
+@media (max-width: 760px) {
+  body, .about .message, .info-section, .flow-text { font-size: 16px; }
+  .site-name, .hero .signature h1 { font-size: 19px; }
+  .site-nav, .site-nav a, .hero-nav a { font-size: 15.5px; }
+  .site-nav, .hero-nav { gap: 12px; }
+  .about .service-rates > a, .about .service-rates > a:last-of-type, .rate, .num { font-size: 17px; }
+  .fv-words, .fv-words * { font-weight: 500 !important; }
+}
+@media (max-width: 340px) {
+  .site-name, .hero .signature h1 { font-size: 17px; }
+  .site-nav, .site-nav a, .hero-nav a { font-size: 14px; }
+  .site-nav, .hero-nav { gap: 8px; }
+  .about .service-rates > a, .about .service-rates > a:last-of-type, .rate, .num { font-size: 16px; }
+}
+
+/* 制作の流れ: PC は左から順に、スマホは来た段から出す */
+@media (min-width: 1240px) {
+  .flow-steps li.fade:nth-child(2) { transition-delay: .18s; }
+  .flow-steps li.fade:nth-child(3) { transition-delay: .36s; }
+  .flow-steps li.fade:nth-child(4) { transition-delay: .54s; }
+  .flow-steps li.fade:nth-child(5) { transition-delay: .72s; }
+}
