@@ -4,7 +4,7 @@ const EN=document.documentElement.lang=='en',APP='https://app.the-youngest-day.w
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 // 言葉。日本語の半角スペースは改行してよい所
 const t=EN?{
- lang:['ja','日本語','product.html'],menu:'Menu',h1:['What do you','want to do?'],want:'What do you want to do?',cta:'Start',here:'Write here',
+ menu:'Menu',h1:['What do you','want to do?'],want:'What do you want to do?',cta:'Start',here:'Write here',
  kind:'A life planner for the things you keep putting off.',free:'Free. No sign-up.',base:"Today is the youngest you'll ever be.",
  own:["What's the first step?",'When?','How much?','By when?'],q:'???',
  st:[
@@ -28,7 +28,7 @@ const t=EN?{
  film:[['Movie heroes only take action when death feels near.'],['We can start now.'],['For a life where we never give up on what we want to do.']],
  stat:[['Price','$0'],['Sign-up','None'],['Your data','Stays on this device'],['Works on','Phone and computer'],['Languages','Japanese, English'],['New device','Export your data and bring it over']]
 }:{
- lang:['en','English','product-en.html'],menu:'メニュー',h1:['あなたの','やりたいことは？'],want:'やりたいこと',cta:'書き出す',here:'ここに 書く',
+ menu:'メニュー',h1:['あなたの','やりたいことは？'],want:'やりたいこと',cta:'書き出す',here:'ここに 書く',
  kind:'やりたいことを 後回しに しないための 人生設計ツール',free:'無料・登録なし',base:'今日が一番若い日',
  own:['はじめの一歩は？','いつやる？','いくらかかる？','いつできる？'],q:'？？？',
  st:[
@@ -59,7 +59,7 @@ const nav='<a href="index.html">Kota Uezu</a><a href="gallery.html">Gallery</a><
 const ask=(id,demo)=>`<form class="ask"><div class="box"><input id="${id}" maxlength="60" autocomplete="off" enterkeyhint="go" aria-label="${t.want}"${demo?'':` placeholder="${t.here}"`}>${demo?'<span class="demo" aria-hidden="true"></span>':''}</div><button class="cta">${t.cta}</button></form>`;
 const mini=([d,c,s,b])=>`<div class="mini"><p>${d}</p><p class="clock">${c}</p><div class="todo"><small>${s}</small><b>${b}</b></div></div>`;
 const FI=[['f-ideas','y'],['f-inside','y cut'],['f-order','y crop'],['s-money','y','w'],['tyd11-time','y','w'],['f-life','','w']];
-$('#fv').innerHTML=`<div class="fv a"><header class="top"><span class="name" lang="en">The youngest day</span><a href="${t.lang[2]}" lang="${t.lang[0]}" hreflang="${t.lang[0]}">${t.lang[1]}</a><button type="button" aria-expanded="false" lang="en">Menu</button><nav aria-label="${t.menu}" lang="en">${nav}</nav></header>
+$('#fv').innerHTML=`<div class="fv a"><header class="top"><span class="name" lang="en">The youngest day</span><div class="lang" role="group" aria-label="${EN?'Language':'表示言語'}">${[['ja','日本語','JP','product.html'],['en','English','EN','product-en.html']].map(([l,n,s,h])=>l==(EN?'en':'ja')?`<span lang="${l}" aria-current="true"><b>${n}</b><i aria-hidden="true">${s}</i></span>`:`<a href="${h}" lang="${l}" hreflang="${l}" aria-label="${n}"><b>${n}</b><i aria-hidden="true">${s}</i></a>`).join('')}</div><button type="button" aria-expanded="false" lang="en">Menu</button><nav aria-label="${t.menu}" lang="en">${nav}</nav></header>
 <div class="copy"><h1><span class="nb">${t.h1[0]}</span><br><span class="nb">${t.h1[1]}</span></h1>${ask('w',1)}<p class="kind">${nb(t.kind)}<span class="free">${t.free}</span></p></div><div class="land"><canvas aria-hidden="true"></canvas><p class="step base">${t.base}</p>${'<p class="step"><i></i><time></time><b></b></p>'.repeat(4)}<p class="step top5"></p><p class="goal"><span></span><em lang="en">Clear!</em></p></div></div><a class="next" href="#how">${t.how} ▼</a>
 <section class="sec how" id="how"><h2>${t.how}</h2><div class="tabs">${t.tabs.map((x,i)=>`<button type="button" aria-pressed="${!i}"><b>${i+1}</b>${x}</button>`).join('')}</div><div class="stage"><ol>${t.use.map(([h,a],i)=>`<li><h3><b>${i+1}</b>${h}</h3><div class="pic ${i?'y':''}">${im('use'+(i+1),a)}${tap(t.tap[i])}</div></li>`).join('')}</ol></div></section>
 <section class="trip"><div class="open"><h2>${nb(t.trip)}</h2><p>${nb(t.quiet)}</p></div>
