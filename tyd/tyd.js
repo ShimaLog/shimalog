@@ -12,9 +12,9 @@ const t=EN?{
  {w:'Lose 5 kg',g:'Jun 2027',s:[['1/8','Pick a time to walk'],['1/10','Walk to the station'],['2/1','Walk one station farther'],['4/1','Run 3 km']]},
  {w:'Earn from a side job',g:'Mar 2027',s:[['1/12','Research side jobs'],['1/14','Choose a tool to make'],['1/16','Build it with AI'],['2/8','Try selling it']]},
  {w:'Save $1,000',g:'Oct 2027',s:[['1/10','List all my monthly spending'],['1/10','Review phone + subscriptions'],['1/16','Freed up $90 a month!'],['1/25','Save it every month']]}],
- how:'How to use it',tabs:['Write','Choose','When','Start'],
- use:[['Write','Screen for adding what you want to do'],['Choose','Choose from Must, Want or Someday'],['Decide when','Choose the decade to do it in'],['Start','Set a date and time for the first step']],
- tap:[[7.2,28,14.5,11],[3.6,64,30,17],[3.6,41.8,30,13.6],[3.6,72,93,11]],
+ how:'How to use it',tabs:['Write','When','Choose','Start'],
+ use:[['Write','Screen for adding what you want to do'],['Decide when','Choose the decade to do it in'],['Choose','Choose from Must, Want or Someday'],['Start','Set a date and time for the first step']],
+ tap:[[7.7,26,13.4,8.8],[3.9,34.3,92.2,15.7],[3.9,64.4,29.2,16.3],[3.6,72,93,11]],
  trip:'Take a trip with friends',quiet:'The group chat went quiet last December.',
  b1:['Dec 26, 21:00','Pick a date together'],chat:['Last weekend of May?',"I'm in!","Let's do it!"],
  b2:['Dec 27, 9:00','Look up the cost','<small>Each</small><br>$900'],
@@ -22,7 +22,7 @@ const t=EN?{
  b4:['Feb 1, 2027, 7:30','Book time off and a hotel','It was on my lock screen before work.'],m1:['Mon, Feb 1','07:30','8:30 / Take a trip with friends','Book time off and a hotel'],
  b5:['May 2027','We all went!','Photo of the trip'],
  can:'What you can do',
- f:[['Write down as many things as you want','The question: What would you do if money were no issue?'],['Break them into smaller ones','Iceland, Los Angeles and Grand Canyon inside one Quest'],['Set priority and difficulty, then decide when','List in starting order'],['See how much you need','$900 to go, around May 2027'],['Plan your week, too','Free time on each day'],['See your whole life','How many things in each decade']],
+ f:[['Write down as many things as you want','The question: What would you do if money were no issue?'],['Break them into smaller ones','Iceland, Los Angeles and Grand Canyon inside one Quest'],['Set priority and difficulty, then decide when','List in starting order'],['See how much you need','$900 to go, around May 2027'],['Plan your week, too','Free time on each day'],['See your whole life','Things to do, listed by decade']],
  lock:'Put the next step on your lock screen',m2:['Tue, Jan 12','20:40','21:00 / Lose 5 kg','Walk to the station'],
  dots:'Wins and failures both stay, as results of an experiment.',dot:[['2026','Spanish lessons','Quit after three months'],['Mar 2027','Built a tool with AI','My first sale!'],['May 2027','Trip with friends','Asked for directions. My Spanish failed me.'],['2028','Made a Spanish tool for giving directions','Even the lessons I quit connected here!']],
  film:[['Movie heroes only take action when death feels near.'],['We can start now.'],['For a life where we never give up on what we want to do.']],
@@ -36,9 +36,9 @@ const t=EN?{
  {w:'5kg痩せたい',g:'2027年6月',s:[['1/8','歩く時間を決める'],['1/10','駅まで歩く'],['2/1','となり駅まで歩く'],['4/1','3km走る']]},
  {w:'副業で稼ぐ',g:'2027年3月',s:[['1/12','副業をリサーチする'],['1/14','作るツールを決める'],['1/16','AIでツールを作成する'],['2/8','売ってみる']]},
  {w:'10万円貯める',g:'2027年10月',s:[['1/10','月の支出を全部書き出す'],['1/10','スマホ代とサブスクを見直す'],['1/16','月9,000円浮いた！'],['1/25','浮いた分を毎月貯金']]}],
- how:'使い方',tabs:['書く','選ぶ','いつ','始める'],
- use:[['書く','やりたいことを書いて追加する画面'],['選ぶ','絶対・やりたい・いつか から選ぶ画面'],['いつやるか決める','やる年代を選ぶ画面'],['始める','最初の一歩の日付と時刻を決める画面']],
- tap:[[7.4,31,14,10],[4,58.5,29,19],[4,38,29,14],[4,73,92,10]],
+ how:'使い方',tabs:['書く','いつ','選ぶ','始める'],
+ use:[['書く','やりたいことを書いて追加する画面'],['いつやるか決める','やる年代を選ぶ画面'],['選ぶ','絶対・やりたい・いつか から選ぶ画面'],['始める','最初の一歩の日付と時刻を決める画面']],
+ tap:[[7.7,26.3,13.8,8.6],[3.9,31.2,92.2,13.8],[3.9,58.4,29.2,19.1],[4,73,92,10]],
  trip:'友達と 旅行に行く',quiet:'グループの会話は 去年の12月で 止まっている',
  b1:['12月26日 21:00','友達と 日にちを決める'],chat:['5月の最後の土日は？','いける！','決まり！'],
  b2:['12月27日 9:00','旅費を 調べる','<small>ひとり</small><br>90,000<small>円</small>'],
@@ -46,14 +46,14 @@ const t=EN?{
  b4:['2027年2月1日 7:30','休みと宿を おさえる','出勤前の ロック画面に 出ていた'],m1:['2月1日 月曜日','07:30','8:30／友達と旅行に行く','休みと宿をおさえる'],
  b5:['2027年5月','みんなで行ってきた！','旅の写真'],
  can:'このツールで できること',
- f:[['やりたいことを いくつでも 書き出す','お金の心配がなければ何をする？ という問い'],['やりたいことを 細かく 分ける','見たことのない景色を見に行く の中に 北海道・ロサンゼルス・グランドキャニオン'],['優先順位と 難易度を つけて いつやるかを 決める','始める順の一覧'],['いくら 必要か わかる','あと90,000円 2027年5月ごろ'],['スケジュールも 管理','曜日ごとの空いている時間'],['人生を 見える化','年代ごとのやりたいことの数']],
+ f:[['やりたいことを いくつでも 書き出す','お金の心配がなければ何をする？ という問い'],['やりたいことを 細かく 分ける','見たことのない景色を見に行く の中に 北海道・ロサンゼルス・グランドキャニオン'],['優先順位と 難易度を つけて いつやるかを 決める','始める順の一覧'],['いくら 必要か わかる','あと90,000円 2027年5月ごろ'],['スケジュールも 管理','曜日ごとの空いている時間'],['人生を 見える化','年代ごとに並んだ やりたいこと']],
  lock:'ロック画面に 次の一歩を 出す',m2:['1月12日 火曜日','20:40','21:00／5kg痩せたい','駅まで歩く'],
  dots:'失敗も成功も経験、 実験結果として残る。',dot:[['2026年','英会話','3か月で やめた'],['2027年3月','AIでツールを作成','はじめて 売れた！'],['2027年5月','友達と旅行','道を聞かれて 英語が 出なかった'],['2028年','道案内の 英語ツールを 作った','やめた英会話も ここで つながった！']],
  film:[['映画の主人公は','死を間近に感じてから動き出す'],['僕らは','今から動ける'],['やりたいことを','諦めない人生を']],
  stat:[['料金','¥0'],['登録','なし'],['だいじな情報','この端末の中だけ'],['動くもの','スマホ・パソコン'],['ことば','日本語・English'],['機種変更','データを書き出して 引き継ぎ']]
 };
-const ST=t.st,SIZE={"use1":[1170,1308],"use2":[1074,882],"use3":[1074,1212],"use4":[1074,1263],"f-ideas":[1074,636],"f-inside":[1074,633],"f-order":[1074,1479],"s-money":[1074,396],"tyd11-time":[895,462],"f-life":[1098,990],"s-fund":[1037,106],"tyd8-after":[899,637],"tyd8-before":[899,637],"en/use1":[1170,1308],"en/use2":[1074,1029],"en/use3":[1074,1296],"en/use4":[1074,1227],"en/f-ideas":[1074,759],"en/f-inside":[1074,622],"en/f-order":[1074,1671],"en/s-money":[1074,366],"en/tyd11-time":[1032,549],"en/f-life":[1098,990],"en/s-fund":[1037,86],"en/tyd8-after":[1056,750],"en/tyd8-before":[1056,750]};
-const nb=s=>EN?s:s.split(' ').map(x=>`<span class="nb">${x}</span>`).join(''),im=(n,a)=>{const p=(EN?'en/':'')+n,[w,h]=SIZE[p];return `<img src="tyd/img/${p}.${n=='tyd8-after'?'webp':'png'}" width="${w}" height="${h}" loading="lazy" alt="${a}">`};
+const ST=t.st,SIZE={"use1":[1170,1458],"use2":[1074,1470],"use3":[1074,879],"use4":[1074,1263],"f-ideas":[1074,636],"f-inside":[1074,633],"f-order":[1074,1479],"s-money":[1074,396],"tyd11-time":[895,462],"f-life":[1098,1422],"s-fund":[1037,106],"tyd8-after":[899,637],"tyd8-before":[899,637],"en/use1":[1170,1440],"en/use2":[1074,1584],"en/use3":[1074,1026],"en/use4":[1074,1227],"en/f-ideas":[1074,759],"en/f-inside":[1074,622],"en/f-order":[1074,1671],"en/s-money":[1074,366],"en/tyd11-time":[1032,549],"en/f-life":[1098,1422],"en/s-fund":[1037,86],"en/tyd8-after":[1056,750],"en/tyd8-before":[1056,750]};
+const nb=s=>EN?s:s.split(' ').map(x=>`<span class="nb">${x}</span>`).join(''),im=(n,a)=>{const p=(EN?'en/':'')+n,[w,h]=SIZE[p];return `<img src="tyd/img/${p}.${n=='tyd8-after'?'webp':'png'}?v=4" width="${w}" height="${h}" loading="lazy" alt="${a}">`};
 const tap=([x,y,w,h])=>`<span class="tap" aria-hidden="true" style="inset:${y}% ${100-x-w}% ${100-y-h}% ${x}%;--i:${y-1.6}% ${100-x-w-1.6}% ${100-y-h-1.6}% ${x-1.6}%"></span>`;
 const nav='<a href="index.html">Kota Uezu</a><a href="gallery.html">Gallery</a><a href="service.html">Service</a><a href="index.html#contact">Contact</a>';
 const ask=(id,demo)=>`<form class="ask"><div class="box"><input id="${id}" maxlength="60" autocomplete="off" enterkeyhint="go" aria-label="${t.want}"${demo?'':` placeholder="${t.here}"`}>${demo?'<span class="demo" aria-hidden="true"></span>':''}</div><button class="cta">${t.cta}</button></form>`;
@@ -67,7 +67,7 @@ $('#fv').innerHTML=`<div class="fv a"><header class="top"><span class="name" lan
 <div class="beat b2 flip"><div><time>${t.b2[0]}</time><h3>${nb(t.b2[1])}</h3></div><p class="big">${t.b2[2]}</p></div>
 <div class="beat b3"><div><time>${t.b3[0]}</time><h3>${nb(t.b3[1])}</h3><p class="say">${nb(t.b3[2])}</p></div><div class="pic">${im('s-fund',t.b3[3])}</div></div>
 <div class="beat b4 flip"><div><time>${t.b4[0]}</time><h3>${nb(t.b4[1])}</h3><p class="say">${nb(t.b4[2])}</p></div>${mini(t.m1)}</div>
-<div class="beat b5"><div><time>${t.b5[0]}</time><h3><span lang="en">Clear!</span></h3><p class="say">${t.b5[1]}</p></div><div class="pic y card">${im('tyd8-after',t.b5[2])}${im('tyd8-before','').replace('<img','<img class="before"')}<span class="print" aria-hidden="true" style="background-image:url(tyd/img/${EN?'en/':''}tyd8-after.webp)"></span></div></div></section>
+<div class="beat b5"><div><time>${t.b5[0]}</time><h3><span lang="en">Clear!</span></h3><p class="say">${t.b5[1]}</p></div><div class="pic y card">${im('tyd8-after',t.b5[2])}${im('tyd8-before','').replace('<img','<img class="before"')}<span class="print" aria-hidden="true" style="background-image:url(tyd/img/${EN?'en/':''}tyd8-after.webp?v=4)"></span></div></div></section>
 <section class="sec can"><h2>${nb(t.can)}</h2><ul>${t.f.map(([h,a],i)=>`<li class="${FI[i][2]||''}"><h3>${nb(h)}</h3><div class="pic ${FI[i][1]}">${im(FI[i][0],a)}</div></li>`).join('')}<li class="w"><h3>${nb(t.lock)}</h3>${mini(t.m2).replace('"mini"','"mini sea"')}</li></ul></section>
 <section class="sec dots"><h2 lang="en">Connecting the dots</h2><p>${nb(t.dots)}</p><div class="sky"><canvas aria-hidden="true"></canvas><ol>${t.dot.map(([d,h,s])=>`<li><i aria-hidden="true"></i><div><time>${d}</time><h3>${nb(h)}</h3><p>${nb(s)}</p></div></li>`).join('')}</ol></div></section>
 <section class="film"><canvas aria-hidden="true"></canvas><div class="lines">${t.film.map(l=>`<p><span class="visually">${l.join('')}</span><span aria-hidden="true">${(EN?l[0].split(' '):l).map(w=>`<span class="nb">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(EN?' ':'')}</span></p>`).join('')}</div></section>

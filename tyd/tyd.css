@@ -67,7 +67,7 @@ img{display:block;max-width:100%;height:auto}
 @media(min-width:900px){.how ol{grid-template-columns:repeat(4,1fr);gap:28px;align-items:start}.how li:nth-child(1){margin-top:150px}.how li:nth-child(2){margin-top:100px}.how li:nth-child(3){margin-top:50px}.how ol{margin-top:-40px}.how h2{width:max-content}}
 /* 旅行の話。夜から日の出へ */
 .trip{color:var(--paper);background:#16142B}
-.trip .open{padding:clamp(80px,11vw,140px) max(20px,5vw) 60px;background:url(img/wall-night.png) 50% 36%/cover;image-rendering:pixelated;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.trip .open{padding:clamp(80px,11vw,140px) max(20px,5vw) 60px;background:url(img/wall-night.png?v=4) 50% 36%/cover;image-rendering:pixelated;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
 .trip h2{margin:0;font-weight:400;font-size:clamp(34px,6vw,84px);line-height:1.25}
 .trip .open p{margin-top:16px;font-size:clamp(16px,1.7vw,22px)}
 .beat{display:grid;gap:20px;padding:clamp(48px,7vw,96px) max(20px,5vw);position:relative}
@@ -79,7 +79,7 @@ img{display:block;max-width:100%;height:auto}
 .beat .big{font:400 clamp(38px,6.6vw,92px)/1.2 'Press Start 2P',DotGothic16;letter-spacing:-.06em}.beat .big small{font:400 .5em DotGothic16;letter-spacing:0}
 .beat .pic{color:var(--ink)}.beat .chat{padding:22px 18px;font-size:clamp(17px,1.7vw,22px);display:grid;gap:12px}
 .chat span{width:max-content;max-width:100%;padding:8px 14px;border:3px solid var(--ink)}.chat .me{justify-self:end;background:var(--yellow)}
-.mini{position:relative;height:300px;overflow:hidden;border:3px solid var(--ink);background:url(img/wall-dawn.png) 50% 42%/cover;image-rendering:pixelated;color:var(--paper);padding:26px 20px;text-align:center}
+.mini{position:relative;height:300px;overflow:hidden;border:3px solid var(--ink);background:url(img/wall-dawn.png?v=4) 50% 42%/cover;image-rendering:pixelated;color:var(--paper);padding:26px 20px;text-align:center}
 .mini .clock{font:400 clamp(46px,13vw,62px)/1.3 'Press Start 2P';letter-spacing:-.08em;text-indent:-.08em;text-shadow:3px 3px 0 rgba(30,22,12,.45)}.mini p{font-size:15px}
 .b5 h3 span{font-family:'Press Start 2P';font-size:clamp(30px,6vw,84px);letter-spacing:-.06em}
 @media(min-width:900px){.beat{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:center;gap:7vw}.b2 .pic,.b2 .mini{order:-1}.beat.flip{grid-template-columns:minmax(0,460px) minmax(0,1fr)}.beat.flip>:last-child{order:-1}.b5{grid-template-columns:minmax(0,1fr) minmax(0,640px)}.mini{height:380px}}
@@ -105,9 +105,9 @@ img{display:block;max-width:100%;height:auto}
  .sky li,.sky li:last-child{min-height:320px;padding:180px 0 0}.sky li>i{left:24px;top:110px}.sky li:nth-child(2)>i{left:60px;top:36px}.sky li:nth-child(3)>i{left:24px;top:124px}.sky li:nth-child(4)>i{left:70px;top:60px}
  .sky time{font-size:18px}.sky h3{font-size:27px}.sky p{font-size:19px}.sky li:last-child h3{font-size:36px}.sky li:last-child p{font-size:22px}}
 /* 終わり。夜が明ける */
-.film{min-height:min(760px,92svh);display:grid;place-items:center;padding:80px 20px;color:var(--paper);background:#14132A url(img/wall-night.png) 50% 34%/cover;image-rendering:pixelated;text-align:center}
+.film{min-height:min(760px,92svh);display:grid;place-items:center;padding:80px 20px;color:var(--paper);background:#14132A url(img/wall-night.png?v=4) 50% 34%/cover;image-rendering:pixelated;text-align:center}
 .film p{font-size:clamp(20px,2.9vw,40px);line-height:2.3}
-.again{position:relative;padding:clamp(80px,14vw,180px) max(20px,5vw) clamp(230px,34vw,420px);color:var(--paper);background:#2C2140 url(img/wall-dawn.png) 50% 55%/cover;image-rendering:pixelated}
+.again{position:relative;padding:clamp(80px,14vw,180px) max(20px,5vw) clamp(230px,34vw,420px);color:var(--paper);background:#2C2140 url(img/wall-dawn.png?v=4) 50% 55%/cover;image-rendering:pixelated}
 .again h2{margin:0;font-weight:400;font-size:clamp(34px,7.4vw,104px);line-height:1.25}
 .again .ask{max-width:720px;margin-top:26px;color:var(--ink)}.again .cta{margin-left:-3px;background:var(--yellow)!important;color:var(--ink)}.again .cta:hover{background:var(--paper)!important}
 @media(max-width:899px){.again .cta{padding:0 16px;font-size:16px}}
@@ -122,8 +122,7 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:899px){
  .film{min-height:520px;place-items:start center;padding-top:56px}.again{padding-top:64px;padding-bottom:230px}
  .beat{padding-block:40px;gap:16px}.mini{height:236px;padding-top:16px}.can ul{gap:34px}.can .crop,.can .pic{max-height:200px}
- .how{padding-bottom:64px}.how ol{display:block;max-width:440px;margin:14px auto 0}.how li{display:none}.how li.on{display:block}.how h3{display:none}
- .how .stage{min-height:436px}
+ .how{padding-bottom:64px}.how ol{max-width:440px;margin:14px auto 0;grid-template-columns:minmax(0,1fr);align-items:start}.how li{grid-area:1/1;visibility:hidden}.how li.on{visibility:visible}.how h3{display:none}
  .tabs{display:grid;grid-template-columns:repeat(4,1fr);max-width:440px;margin:24px auto 0;border:3px solid var(--ink)}
  .tabs button{min-height:62px;padding:4px 0;border:0;border-left:3px solid var(--ink);background:none;font-size:15px;line-height:1.3;cursor:pointer}.tabs button:first-child{border-left:0}
  .tabs b{display:block;font:400 15px/1.5 'Press Start 2P'}.tabs [aria-pressed=true]{background:var(--ink);color:var(--yellow)}
@@ -137,7 +136,7 @@ img{display:block;max-width:100%;height:auto}
 /* 映画の3行の動き */
 .film{position:relative;overflow:hidden}.film .lines{position:relative;z-index:2}.film i{font-style:normal;visibility:hidden}
 .film canvas{position:absolute;top:0;z-index:1;image-rendering:pixelated}
-.film::before{content:"";position:absolute;inset:0;background:url(img/wall-morning.png);background-size:cover;background-position:inherit;image-rendering:pixelated;opacity:0;transition:opacity 3.4s steps(9)}
+.film::before{content:"";position:absolute;inset:0;background:url(img/wall-morning.png?v=4);background-size:cover;background-position:inherit;image-rendering:pixelated;opacity:0;transition:opacity 3.4s steps(9)}
 .film.dawn::before{opacity:1}
 @media(min-width:900px){.film{place-items:start center;padding-top:104px}}
 @media(max-width:360px){.film{min-height:440px}}
@@ -150,7 +149,7 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:899px){:lang(en) .box input,:lang(en) .demo{font-size:16px}:lang(en) .can .pic.crop{max-height:340px}:lang(en) .can .pic{max-height:none}}
 @media(max-width:360px){:lang(en) .demo{font-size:14px}}
 @media(min-width:900px){:lang(en) .goal span{max-width:420px}}
-.sea{background-image:url(img/wall-sea.png)}
+.sea{background-image:url(img/wall-sea.png?v=4)}
 :lang(en) .kind,:lang(en) h3,:lang(en) .open p,:lang(en) .dots p{text-wrap:balance}
 @media(min-width:900px){:lang(en) .trip h2{font-size:clamp(40px,4.6vw,66px)}}
 /* 日本語 / English */
@@ -182,7 +181,7 @@ img{display:block;max-width:100%;height:auto}
 @keyframes note{0%{visibility:hidden}1%{visibility:visible;transform:translateY(-60px);opacity:.4}25%{visibility:visible;transform:translateY(-34px);opacity:.7}50%{visibility:visible;transform:translateY(-12px);opacity:1}75%{visibility:visible;transform:translateY(4px)}100%{visibility:visible;transform:none}}
 /* 最後の画面。アプリのアイコンと同じ絵（24×24マス。--c が1マス） */
 .again{--c:clamp(14px,1.8vw,30px);padding-bottom:calc(var(--c)*20 + clamp(28px,4vw,56px));background:#2E5663}
-.again::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--c)*20);background:url(img/sun.svg) 50% calc(var(--c)*2)/calc(var(--c)*10) calc(var(--c)*16) no-repeat,linear-gradient(#6F9791 calc(var(--c)*0) calc(var(--c)*3),#C9AE68 calc(var(--c)*3) calc(var(--c)*6),#E79A36 calc(var(--c)*6) calc(var(--c)*8),#DD6424 calc(var(--c)*8) calc(var(--c)*10),#17323D calc(var(--c)*10) calc(var(--c)*20))}
+.again::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--c)*20);background:url(img/sun.svg?v=4) 50% calc(var(--c)*2)/calc(var(--c)*10) calc(var(--c)*16) no-repeat,linear-gradient(#6F9791 calc(var(--c)*0) calc(var(--c)*3),#C9AE68 calc(var(--c)*3) calc(var(--c)*6),#E79A36 calc(var(--c)*6) calc(var(--c)*8),#DD6424 calc(var(--c)*8) calc(var(--c)*10),#17323D calc(var(--c)*10) calc(var(--c)*20))}
 /* Privacy の小さな窓（2026-12-31） */
 .privacy-open { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: .04em; cursor: pointer; }
 .privacy-open:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
